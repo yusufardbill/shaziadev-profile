@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Splash from '../components/Splash.astro';
+import Icon from '../components/Icon.astro';
+import ProductIcon from '../components/ProductIcon.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import ProductCard from '../components/ProductCard.astro';
+import IdeaCard from '../components/IdeaCard.astro';
+import {
+  products,
+  categories,
+  productUrl,
+  WA_CUSTOM,
+  WA_IDEA,
+  WA_DISPLAY,
+  type CategoryId,
+} from '../data/site';
+
+// Rak produk di hero: maksimal 5 produk, sisanya diringkas.
+const SHELF_MAX = 5;
+const shelf = products.slice(0, SHELF_MAX);
+const shelfMore = products.length - shelf.length;
+
+// Chip filter hanya untuk status/kategori yang memang ada.
+const usedCategories = [...new Set(products.map((p) => p.category))] as CategoryId[];
+const hasLive = products.some((p) => p.status === 'live');
+const hasSoon = products.some((p) => p.status === 'segera');
+
+// Rilis terbaru: produk live dulu, lalu yang segera hadir.
+const releases = [...products].sort((a, b) => (a.status === b.status ? 0 : a.status === 'live' ? -1 : 1));
+
+const how = [
+  { icon: 'users', title: 'Mulai dari masalah nyata', body: 'Kami duduk bersama pemilik usaha dan mencari pekerjaan meja yang berulang.' },
+  { icon: 'wrench', title: 'Dibangun dan diuji', body: 'AI dipakai hanya di bagian yang menghemat waktu, lalu diuji bersama pengguna nyata.' },
+  { icon: 'rocket', title: 'Dirilis dan dipakai', body: 'Langsung berjalan lewat HP atau WhatsApp, tanpa instalasi rumit.' },
+] as const;
+
+const usecases = [
+  { title: 'Asisten WhatsApp pelanggan', body: 'Membalas chat pelanggan otomatis lalu mencatat data pesanan langsung ke sistem Anda.' },
+  { title: 'Dokumen jadi dari satu kalimat', body: 'Buat nota, penawaran harga, atau surat resmi rapi hanya dari catatan singkat.' },
+  { title: 'Cari jawaban dari SOP & regulasi', body: 'Staf langsung dapat jawaban akurat dari dokumen aturan atau SOP perusahaan yang tebal.' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Shazia Dev',
+  url: 'https://shaziadev.id',
+  logo: 'https://shaziadev.id/apple-touch-icon.png',
+};
+---
+<Base
+  title="Shazia Dev: produk AI untuk kerjaan meja yang berulang"
+  description="Shazia Dev membangun alat AI siap pakai untuk usaha di Indonesia. Pakai yang sudah jadi seperti CekServis, atau minta kami buatkan solusi custom."
+  splash
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <Splash />
+  <Header home />
+
+  <main>
+    <!-- Hero -->
+    <section class="wrap hero">
+      <div class="hero__text">
+        <h1 class="display intro" style="--i:0">Kami meluncurkan produk AI untuk kerjaan meja yang berulang</h1>
+        <p class="lead intro" style="--i:1">Shazia Dev membangun alat AI siap pakai untuk usaha di Indonesia. Pakai yang sudah jadi, atau minta kami buatkan.</p>
+        <div class="hero__actions intro" style="--i:2">
+          <a href="#produk" class="btn btn--primary" data-umami-event="lihat-produk">Lihat semua produk</a>
+          <a href="#jasa-custom" class="btn btn--outline" data-umami-event="pesan-custom" data-umami-event-from="hero">Pesan solusi custom</a>
+        </div>
+      </div>
+
+      <div class="shelf intro" style="--i:2">
+        <div class="shelf__head">
+          <span class="label muted">Rak produk Shazia Dev</span>
+          <span class="tag text-primary">Terus bertambah</span>
+        </div>
+        <div class="shelf__grid">
+          {shelf.map((p, i) => (
+            <a href={productUrl(p)} class="shelf__tile" style={`--t:${i}`}>
+              <ProductIcon product={p} size="sm" />
+              <span class="shelf__meta">
+                <span class="h-xs">{p.name}</span>
+                <StatusBadge product={p} />
+              </span>
+            </a>
+          ))}
+          {shelfMore > 0 && (
+            <a href="#produk" class="shelf__tile shelf__tile--more" style={`--t:${shelf.length}`}>
+              <span class="h-xs">+{shelfMore} produk lainnya</span>
+            </a>
+          )}
+          <a href={WA_IDEA} target="_blank" rel="noopener" class="shelf__tile shelf__tile--next" style={`--t:${shelf.length + 1}`} data-umami-event="usulkan-ide" data-umami-event-from="hero">
+            <span class="picon picon--sm picon--ghost"><Icon name="plus" size={22} /></span>
+            <span class="shelf__meta">
+              <span class="h-xs muted">Produk berikutnya</span>
+              <span class="badge badge--ghost">Sedang dibangun</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cara kami meluncurkan produk -->
+    <section class="wrap section section--top-rule">
+      <div class="stack">
+        <h2 data-reveal>Cara kami meluncurkan produk</h2>
+        <div class="grid grid--3 how" data-stagger>
+          {how.map((h) => (
+            <div class="how__item" data-reveal>
+              <Icon name={h.icon} size={28} class="text-primary" />
+              <h3 class="h-xs">{h.title}</h3>
+              <p class="muted">{h.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog -->
+    <section id="produk" class="band">
+      <div class="wrap stack">
+        <div class="section-head section-head--chips" data-reveal>
+          <div>
+            <h2>Semua produk</h2>
+            <p class="lead">Pilih alat AI yang sesuai dengan pekerjaan rutin usaha Anda.</p>
+          </div>
+          <div class="chips" role="group" aria-label="Filter produk" data-filters>
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">Semua</button>
+            {hasLive && hasSoon && <button type="button" class="chip" data-filter="live" aria-pressed="false">Live</button>}
+            {hasLive && hasSoon && <button type="button" class="chip" data-filter="segera" aria-pressed="false">Segera hadir</button>}
+            {usedCategories.length > 1 && usedCategories.map((c) => (
+              <button type="button" class="chip" data-filter={c} aria-pressed="false">{categories[c]}</button>
+            ))}
+          </div>
+        </div>
+        <div class="grid grid--3 catalog" data-catalog data-stagger>
+          {products.map((p) => <ProductCard product={p} />)}
+          <IdeaCard />
+        </div>
+      </div>
+    </section>
+
+    <!-- Rilis terbaru -->
+    <section class="wrap section">
+      <div class="card card--xl releases" data-reveal>
+        <h2 class="h-md">Rilis terbaru</h2>
+        <ul class="releases__list">
+          {releases.map((p) => (
+            <li>
+              <a href={productUrl(p)} class="releases__row">
+                <span class="releases__date label muted tnum">{p.release.date}</span>
+                <span class="releases__title h-xs">{p.release.title}</span>
+                <StatusBadge product={p} class="releases__badge" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Jasa custom -->
+    <section id="jasa-custom" class="band band--last">
+      <div class="wrap stack">
+        <div class="section-head section-head--stack" data-reveal>
+          <h2>Produk kami adalah bukti</h2>
+          <p class="lead">Setiap produk di atas lahir dari kerjaan meja yang nyata. Kami juga membangun solusi AI custom sesuai alur usaha Anda.</p>
+        </div>
+        <div class="grid grid--3" data-stagger>
+          {usecases.map((u) => (
+            <article class="card usecase" data-reveal>
+              <h3 class="h-sm">{u.title}</h3>
+              <p class="muted">{u.body}</p>
+            </article>
+          ))}
+        </div>
+        <div class="cta cta--primary" data-reveal>
+          <div class="cta__text">
+            <h3 class="h-md">Ceritakan kerjaan meja yang paling menyita waktu</h3>
+            <p>Konsultasi langsung lewat WhatsApp, kami bantu petakan solusinya.</p>
+          </div>
+          <div class="cta__action">
+            <a href={WA_CUSTOM} target="_blank" rel="noopener" class="btn btn--wa" data-umami-event="wa-custom" data-umami-event-from="custom">
+              <Icon name="chat" /><span>Chat WhatsApp</span>
+            </a>
+            <span class="label tnum">{WA_DISPLAY}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer home />
+</Base>

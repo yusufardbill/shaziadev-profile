@@ -1,0 +1,19 @@
+{
+  "name": "shaziadev-catalog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "og": "node scripts/og/render.mjs",
+    "icons": "node scripts/icons.mjs",
+    "wordmark": "node scripts/wordmark.mjs"
+  },
+  "dependencies": {
+    "astro": "7.5.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

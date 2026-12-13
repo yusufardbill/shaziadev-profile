@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import { themeStyle, type Product } from '../data/site';
+
+interface Props { product: Product; size?: 'sm' | 'md' | 'lg'; vt?: boolean }
+const { product: p, size = 'md', vt = false } = Astro.props;
+const style = [themeStyle(p), vt ? `view-transition-name:vt-icon-${p.slug}` : ''].filter(Boolean).join(';');
+---
+<span class:list={['picon pt', `picon--${size}`, p.icon.type === 'image' ? 'picon--image' : 'picon--symbol']} style={style}>
+  {p.icon.type === 'image'
+    ? <img src={p.icon.src} alt="" width="56" height="56" />
+    : <Icon name={p.icon.name} size={size === 'lg' ? 30 : size === 'md' ? 24 : 22} />}
+</span>

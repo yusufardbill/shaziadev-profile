@@ -1,0 +1,217 @@
+---
+// Template halaman detail produk. Dibuat otomatis untuk setiap produk di src/data/site.ts.
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import ProductIcon from '../../components/ProductIcon.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import IdeaCard from '../../components/IdeaCard.astro';
+import KbliPreview from '../../components/KbliPreview.astro';
+import { products, categories, rupiah, themeStyle, WA_PLAIN, type Product } from '../../data/site';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
+}
+
+interface Props { product: Product }
+const { product: p } = Astro.props;
+const others = products.filter((o) => o.slug !== p.slug);
+const live = p.status === 'live';
+const ext = (href: string) => (/^https?:/.test(href) ? { target: '_blank', rel: 'noopener' } : {});
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: p.name,
+  description: p.heroLine,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  publisher: { '@type': 'Organization', name: 'Shazia Dev', url: 'https://shaziadev.id' },
+  ...(p.pricing
+    ? { offers: p.pricing.packages.map((k) => ({ '@type': 'Offer', name: k.name, price: k.price, priceCurrency: 'IDR' })) }
+    : {}),
+};
+---
+<Base title={`${p.name}: ${p.line} | Shazia Dev`} description={`${p.name} untuk ${p.forWho.toLowerCase()}. ${p.heroLine}`}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <Header />
+
+  <main class="pt" style={themeStyle(p)}>
+    <!-- Hero produk -->
+    <section class="wrap phero">
+      <nav aria-label="Breadcrumb" class="crumb intro" style="--i:0">
+        <a href="/#produk">Produk</a><span aria-hidden="true">/</span><span aria-current="page">{p.name}</span>
+      </nav>
+      <div class="phero__grid">
+        <div class="phero__text">
+          <div class="phero__id intro" style="--i:0">
+            <ProductIcon product={p} size="lg" vt />
+            <div>
+              <div class="phero__name">
+                <h1 class="display" style={`view-transition-name:vt-name-${p.slug}`}>{p.name}</h1>
+                <StatusBadge product={p} />
+              </div>
+              <span class="label muted">{categories[p.category]}</span>
+            </div>
+          </div>
+          <div class="phero__copy intro" style="--i:1">
+            <p class="h-xs accent-text">Untuk: {p.forWho}</p>
+            <p class="lead">{p.heroLine}</p>
+          </div>
+          <div class="hero__actions intro" style="--i:2">
+            <a href={p.primary.href} {...ext(p.primary.href)} class="btn btn--accent" data-umami-event={`cta-${p.slug}`} data-umami-event-from="detail-hero">
+              {p.primary.icon && <Icon name={p.primary.icon} />}<span>{p.primary.label}</span>
+            </a>
+            <a href={p.ask.href} target="_blank" rel="noopener" class="btn btn--outline" data-umami-event="wa-tanya" data-umami-event-from={p.slug}>
+              <Icon name="chat" /><span>{p.ask.label}</span>
+            </a>
+          </div>
+        </div>
+        <div class="phero__visual intro" style={`--i:2;view-transition-name:vt-shot-${p.slug}`}>
+          {p.preview.type === 'screens'
+            ? <div class="phone phone--lg"><img src={p.preview.hero.src} alt={p.preview.hero.alt} width="780" height="1688" fetchpriority="high" /></div>
+            : <KbliPreview variant="hero" />}
+        </div>
+      </div>
+    </section>
+
+    <!-- Masalah ke solusi -->
+    <section class="band">
+      <div class="wrap stack">
+        <h2 data-reveal>{p.problem.title}</h2>
+        <div class="grid grid--2" data-stagger>
+          <article class="card card--xl ba" data-reveal>
+            <span class="badge badge--neutral">Sebelum</span>
+            <ul class="ba__list">
+              {p.problem.before.map((t) => <li><Icon name="x" class="text-error" /><span class="muted">{t}</span></li>)}
+            </ul>
+          </article>
+          <article class="card card--xl ba ba--after" data-reveal>
+            <span class="badge badge--accent">Sesudah {p.name}</span>
+            <ul class="ba__list">
+              {p.problem.after.map((t) => <li><Icon name="check" class="accent-text" /><span>{t}</span></li>)}
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cara kerja: panel sticky + langkah tinggi -->
+    <section id="cara-kerja" class="wrap section">
+      <div class="stack">
+        <div class="section-head section-head--stack" data-reveal>
+          <h2>{p.steps.title}</h2>
+          <p class="lead">{p.steps.intro}</p>
+        </div>
+        <div class="steps" data-steps>
+          <div class="steps__stage" data-stage data-active="1" aria-hidden="true">
+            {p.preview.type === 'screens'
+              ? (
+                <div class="phone phone--md">
+                  {p.steps.items.map((s, i) => s.screen && (
+                    <img class="steps__screen" data-screen={i + 1} src={s.screen.src} alt="" width="780" height="1688" loading="lazy" />
+                  ))}
+                </div>
+              )
+              : <KbliPreview variant="flow" />}
+          </div>
+          <ol class="steps__list">
+            {p.steps.items.map((s, i) => (
+              <li class:list={['card card--xl step', i === 0 && 'is-active']} data-step={i + 1} data-reveal>
+                <div class="step__text">
+                  <span class="badge badge--accent-soft">Langkah {i + 1}</span>
+                  <h3 class="h-md">{s.title}</h3>
+                  <p class="muted">{s.body}</p>
+                </div>
+                {s.screen && <img class="step__thumb" src={s.screen.src} alt={s.screen.alt} width="780" height="1688" loading="lazy" />}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Harga (hanya produk yang sudah punya harga) -->
+    {p.pricing && (
+      <section class="band">
+        <div class="wrap stack">
+          <div class="section-head" data-reveal>
+            <div>
+              <h2>{p.pricing.title}</h2>
+              <p class="lead">{p.pricing.intro}</p>
+            </div>
+            <p class="free">{p.pricing.free}</p>
+          </div>
+          <div class="grid grid--4 prices" data-stagger>
+            {p.pricing.packages.map((k) => (
+              <article class:list={['card price', k.badge && 'price--featured']} data-reveal>
+                <div>
+                  <div class="price__head">
+                    <h3 class="h-sm">{k.name}</h3>
+                    {k.badge && <span class="badge badge--accent-soft">{k.badge}</span>}
+                  </div>
+                  <p class="muted price__qty tnum">{k.qty}</p>
+                </div>
+                <p class="price__amount accent-text tnum">{rupiah(k.price)}</p>
+              </article>
+            ))}
+          </div>
+          <a href={p.primary.href} {...ext(p.primary.href)} class="btn btn--accent btn--block only-mobile" data-umami-event={`cta-${p.slug}`} data-umami-event-from="harga">{p.primary.label}</a>
+        </div>
+      </section>
+    )}
+
+    <!-- FAQ -->
+    <section class="wrap section">
+      <div class="faq">
+        <h2 data-reveal>Pertanyaan umum</h2>
+        <div class="faq__list" data-stagger>
+          {p.faq.map((f, i) => (
+            <details class="card faq__item" open={i === 0} data-reveal>
+              <summary>
+                <span class="h-xs">{f.q}</span>
+                <Icon name="chevron" class="faq__chev" />
+              </summary>
+              <p class="muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Produk lain -->
+    <section class="band">
+      <div class="wrap stack">
+        <h2 data-reveal>Produk lain dari Shazia Dev</h2>
+        <div class="grid grid--2" data-stagger>
+          {others.map((o) => <ProductCard product={o} cta="detail" preview={false} from={`lainnya-${p.slug}`} />)}
+          <IdeaCard compact />
+        </div>
+      </div>
+    </section>
+
+    <!-- Penutup -->
+    <section class="wrap section">
+      <div class="cta cta--accent" data-reveal>
+        <div class="cta__text">
+          <h2 class="h-md">{p.closing.title}</h2>
+          <p>{p.closing.body}</p>
+        </div>
+        <div class="cta__buttons">
+          <a href={p.primary.href} {...ext(p.primary.href)} class="btn btn--on-accent" data-umami-event={`cta-${p.slug}`} data-umami-event-from="penutup">
+            {p.primary.icon && <Icon name={p.primary.icon} />}<span>{p.primary.label}</span>
+          </a>
+          {live && (
+            <a href={WA_PLAIN} target="_blank" rel="noopener" class="btn btn--wa" data-umami-event="wa-tanya" data-umami-event-from={`penutup-${p.slug}`}>
+              <Icon name="chat" /><span>WhatsApp</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>

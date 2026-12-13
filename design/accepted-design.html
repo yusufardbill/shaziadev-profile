@@ -1,0 +1,766 @@
+<!-- Concept: Asymmetric Minimal (Forest) -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shazia Dev — Asymmetric Minimal (Forest)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#166534',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-hover': '#15803D',
+            'light-secondary': '#1E293B',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#E5E5E0',
+            'light-on-secondary-container': '#1C1917',
+            'light-surface': '#FAF9F6',
+            'light-surface-container-low': '#F2F0EA',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-on-surface': '#1C1917',
+            'light-on-surface-variant': '#57534E',
+            'light-outline-variant': '#E5E5E0',
+            'light-cekservis-teal': '#00685f',
+            'light-on-cekservis-teal': '#FFFFFF',
+            'light-cekservis-teal-container': '#CCFBF1',
+            'light-on-cekservis-teal-container': '#00201D',
+            'light-whatsapp': '#006D30',
+            'light-on-whatsapp': '#FFFFFF',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section-lg': '72px',
+            'page-margin-desktop': '32px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+            'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-5xl mx-auto px-page-margin-desktop py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#" class="flex items-center gap-gutter-sm text-light-on-surface">
+          <span class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary inline-flex items-center justify-center font-headline text-title-md">s</span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg">shaziadev</span>
+        </a>
+        <nav class="flex items-center gap-gutter-xl">
+          <a href="#produk" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">
+            <span data-design-text-token="label-lg">Produk</span>
+          </a>
+          <a href="#jasa-custom" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">
+            <span data-design-text-token="label-lg">Jasa Custom</span>
+          </a>
+          <a href="https://wa.me/6285189260535" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-whatsapp text-light-on-whatsapp">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Chat WhatsApp</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero: Asymmetric Top Headline + 2-Column Split Below -->
+      <section class="max-w-5xl mx-auto px-page-margin-desktop py-section-lg">
+        <div class="flex flex-col gap-gutter-xl">
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface max-w-3xl text-balance">
+            AI yang bereskan kerjaan meja berulang untuk usaha Anda
+          </h1>
+
+          <div class="grid grid-cols-12 items-start gap-gutter-xl pt-gutter-lg border-t border-light-outline-variant">
+            <div class="col-span-6 flex flex-col gap-gutter-lg">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                Pakai produk AI siap pakai untuk konter servis dan kantor notaris, atau pesan solusi custom sesuai alur kerja bisnis Anda.
+              </p>
+              <div class="flex items-center gap-gutter-md">
+                <a href="#produk" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat produk</span>
+                </a>
+                <a href="#jasa-custom" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Pesan solusi custom</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Flat Minimal CekServis Receipt Card -->
+            <div class="col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+              <div class="bg-light-cekservis-teal text-light-on-cekservis-teal px-gutter-md py-gutter-sm flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md">CekServis — Nota #CS-1042</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Proses servis</span>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-md">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant bg-light-surface-container-low rounded-sm px-gutter-md py-gutter-sm">
+                  &#34;HP Oppo A5 layar pecah, Rina 0812xxx, 450rb DP 150rb&#34;
+                </p>
+                <div class="grid grid-cols-2 gap-gutter-xs">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pelanggan</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface text-right">Rina (0812xxx)</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Unit &amp; keluhan</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface text-right">Oppo A5, layar pecah</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Total / Sudah DP</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-cekservis-teal text-right tabular-nums">Rp450.000 / DP Rp150.000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Katalog Produk -->
+      <section id="produk" class="bg-light-surface-container-low border-y border-light-outline-variant py-section-lg">
+        <div class="max-w-5xl mx-auto px-page-margin-desktop flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Produk AI siap pakai</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">Langsung dipakai tanpa instalasi rumit.</p>
+          </div>
+
+          <div class="grid grid-cols-2 items-stretch gap-gutter-lg">
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">CekServis</h3>
+                    <p data-design-text-token="label-md" class="font-label text-label-md text-light-cekservis-teal">Untuk konter HP, laptop &amp; servis elektronik</p>
+                  </div>
+                  <span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-cekservis-teal text-light-on-cekservis-teal font-label text-label-sm">LIVE</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ketik satu kalimat seperti chat, AI ubah jadi nota servis rapi dan link cek status di WhatsApp.</p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">cekservis.shaziadev.id</span>
+                <a href="https://cekservis.shaziadev.id" target="_blank" rel="noopener" class="px-gutter-lg py-gutter-sm rounded bg-light-cekservis-teal text-light-on-cekservis-teal font-label text-label-lg">Coba gratis</a>
+              </footer>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Cek KBLI</h3>
+                    <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Untuk notaris &amp; biro jasa pendirian PT</p>
+                  </div>
+                  <span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Segera hadir</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Asisten AI pencari kode KBLI &amp; penentu syarat izin OSS otomatis beserta draf penawaran harga.</p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">cekbli.shaziadev.id</span>
+                <a href="https://wa.me/6285189260535?text=Halo%20Shazia%20Dev%2C%20kabari%20saya%20saat%20Cek%20KBLI%20rilis" target="_blank" rel="noopener" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Kabari saya saat rilis</a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CekServis 3 Langkah -->
+      <section id="cekservis" class="max-w-5xl mx-auto px-page-margin-desktop py-section-lg">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="flex items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Cara kerja CekServis di konter</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">Pelanggan cek status sendiri di WhatsApp, konter tidak lagi sibuk angkat telepon.</p>
+            </div>
+            <a href="https://cekservis.shaziadev.id" target="_blank" rel="noopener" class="shrink-0 px-gutter-lg py-gutter-md rounded bg-light-cekservis-teal text-light-on-cekservis-teal font-label text-label-lg">Coba gratis</a>
+          </div>
+
+          <div class="grid grid-cols-3 items-stretch gap-gutter-lg">
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">1. Ketik seperti chatting</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tulis satu kalimat saja, AI langsung merapikan nama, kerusakan, harga, dan DP.</p>
+              </div>
+              <div class="bg-light-surface-container-low rounded p-gutter-md">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">&#34;HP Oppo A5 layar pecah, Rina 0812xxx, 450rb DP 150rb&#34;</p>
+              </div>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">2. Kirim dari WhatsApp toko</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Kirim link nota sekali tap. Pelanggan tinggal balas &#34;cek&#34; untuk lihat progres servis.</p>
+              </div>
+              <div class="bg-light-surface-container-low rounded p-gutter-md">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Status Oppo A5: Selesai, siap diambil. Sisa Rp300.000.</p>
+              </div>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">3. Lihat antrean di dashboard</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Pantau semua perangkat yang masuk, dikerjakan, atau siap diambil dalam satu layar.</p>
+              </div>
+              <div class="bg-light-surface-container-low rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Rina — Oppo A5</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-cekservis-teal">Selesai</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Budi — Asus X441</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Dikerjakan</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Harga CekServis -->
+      <section class="bg-light-surface-container-low border-y border-light-outline-variant py-section-lg">
+        <div class="max-w-5xl mx-auto px-page-margin-desktop flex flex-col gap-gutter-xl">
+          <div class="flex items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Harga CekServis</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">Isi ulang kuota kapan saja, bayar langsung pakai QRIS.</p>
+            </div>
+            <div class="bg-light-cekservis-teal text-light-on-cekservis-teal rounded-lg px-gutter-lg py-gutter-md">
+              <p data-design-text-token="title-md" class="font-title text-title-md tabular-nums">Mulai gratis: 10 nota + 20 pesan AI</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 items-stretch gap-gutter-md">
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Servis Kecil</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">25 nota + 50 pesan AI</p>
+              </div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-cekservis-teal tabular-nums">Rp10.000</p>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-cekservis-teal rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Servis Harian</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">55 nota + 110 pesan AI</p>
+              </div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-cekservis-teal tabular-nums">Rp20.000</p>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Servis Ramai</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">120 nota + 240 pesan AI</p>
+              </div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-cekservis-teal tabular-nums">Rp40.000</p>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Servis Besar</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">260 nota + 520 pesan AI</p>
+              </div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-cekservis-teal tabular-nums">Rp80.000</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cek KBLI Section -->
+      <section id="cekkbli" class="max-w-5xl mx-auto px-page-margin-desktop py-section-lg">
+        <div class="grid grid-cols-12 items-start gap-gutter-xl">
+          <div class="col-span-5 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Tidak perlu lagi bongkar ratusan halaman aturan KBLI</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Khusus notaris dan biro jasa pendirian PT. Setiap hasil dicocokkan langsung ke buku resmi KBLI 2020 &amp; 2025 agar akurat dan tidak mengarang kode.</p>
+            <div class="pt-gutter-sm">
+              <a href="https://wa.me/6285189260535?text=Halo%20Shazia%20Dev%2C%20kabari%20saya%20saat%20Cek%20KBLI%20rilis" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg">Kabari saya saat rilis</a>
+            </div>
+          </div>
+
+          <div class="col-span-7 flex flex-col gap-gutter-md">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. Tempel deskripsi usaha klien</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Salin penjelasan singkat rencana usaha dari chat calon klien Anda.</p>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. Dapat kode KBLI &amp; syarat izin OSS</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Dicek berlapis ke referensi resmi KBLI 2020 &amp; 2025 sehingga kode tepat dan daftar syarat izin OSS langsung keluar.</p>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3. Terima draf penawaran harga</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Draf proposal biaya langsung siap dikirim ke klien tanpa ketik ulang.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Jasa Solusi AI Custom -->
+      <section id="jasa-custom" class="bg-light-surface-container-low border-t border-light-outline-variant py-section-lg">
+        <div class="max-w-5xl mx-auto px-page-margin-desktop flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs max-w-prose">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Solusi AI custom untuk usaha Anda</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">Kami buatkan sistem AI khusus yang mengikuti cara kerja tim Anda sendiri.</p>
+          </div>
+
+          <div class="grid grid-cols-3 items-stretch gap-gutter-lg">
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Asisten WhatsApp pelanggan</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Membalas chat pelanggan otomatis lalu mencatat data pesanan langsung ke sistem Anda.</p>
+            </article>
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Dokumen jadi dari satu kalimat</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Buat nota, penawaran harga, atau surat resmi rapi hanya dari catatan singkat.</p>
+            </article>
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Cari jawaban dari SOP &amp; regulasi</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Staf langsung dapat jawaban akurat dari dokumen aturan atau SOP perusahaan yang tebal.</p>
+            </article>
+          </div>
+
+          <div class="bg-light-primary text-light-on-primary rounded-lg p-gutter-xl flex items-center justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs max-w-prose">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-balance">Ceritakan kerjaan meja yang paling menyita waktu</h3>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg">Konsultasi langsung lewat WhatsApp, kami bantu petakan solusinya.</p>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <a href="https://wa.me/6285189260535" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-whatsapp text-light-on-whatsapp font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+                <span>Chat WhatsApp</span>
+              </a>
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">0851-8926-0535</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant py-gutter-xl">
+      <div class="max-w-5xl mx-auto px-page-margin-desktop flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">shaziadev</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">© 2026 Shazia Dev.</span>
+        </div>
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#cekservis" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">CekServis</a>
+          <a href="#cekkbli" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">Cek KBLI</a>
+          <a href="#jasa-custom" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">Jasa Custom</a>
+          <a href="https://wa.me/6285189260535" target="_blank" rel="noopener" class="font-label text-label-md text-light-whatsapp tabular-nums">WhatsApp 0851-8926-0535</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
+
+<!-- Concept: Asymmetric Minimal (Forest) — Mobile -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shazia Dev — Asymmetric Minimal (Forest) Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#166534',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-hover': '#15803D',
+            'light-secondary': '#1E293B',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#E5E5E0',
+            'light-on-secondary-container': '#1C1917',
+            'light-surface': '#FAF9F6',
+            'light-surface-container-low': '#F2F0EA',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-on-surface': '#1C1917',
+            'light-on-surface-variant': '#57534E',
+            'light-outline-variant': '#E5E5E0',
+            'light-cekservis-teal': '#00685f',
+            'light-on-cekservis-teal': '#FFFFFF',
+            'light-cekservis-teal-container': '#CCFBF1',
+            'light-on-cekservis-teal-container': '#00201D',
+            'light-whatsapp': '#006D30',
+            'light-on-whatsapp': '#FFFFFF',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section-sm': '48px',
+            'page-margin-mobile': '20px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '800' }],
+            'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+            'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="px-page-margin-mobile py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <a href="#" class="flex items-center gap-gutter-sm text-light-on-surface">
+          <span class="w-7 h-7 rounded-sm bg-light-primary text-light-on-primary inline-flex items-center justify-center font-headline text-label-md">s</span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md">shaziadev</span>
+        </a>
+        <nav class="flex items-center gap-gutter-md">
+          <a href="#produk" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">
+            <span data-design-text-token="label-md">Produk</span>
+          </a>
+          <a href="#jasa-custom" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">
+            <span data-design-text-token="label-md">Jasa Custom</span>
+          </a>
+          <a href="https://wa.me/6285189260535" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-whatsapp text-light-on-whatsapp">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">WhatsApp</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero: Asymmetric Minimal Mobile -->
+      <section class="px-page-margin-mobile pt-gutter-xl pb-section-sm">
+        <div class="flex flex-col gap-gutter-lg">
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface text-balance">
+            AI yang bereskan kerjaan meja berulang untuk usaha Anda
+          </h1>
+
+          <div class="flex flex-col gap-gutter-lg pt-gutter-md border-t border-light-outline-variant">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Pakai produk AI siap pakai untuk konter servis dan kantor notaris, atau pesan solusi custom sesuai alur kerja bisnis Anda.
+            </p>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <a href="#produk" class="inline-flex items-center justify-center w-full px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat produk</span>
+              </a>
+              <a href="#jasa-custom" class="inline-flex items-center justify-center w-full px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Pesan solusi custom</span>
+              </a>
+            </div>
+
+            <!-- Flat Minimal CekServis Receipt Card -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+              <div class="bg-light-cekservis-teal text-light-on-cekservis-teal px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md">CekServis — Nota #CS-1042</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm shrink-0">Proses servis</span>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-md">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant bg-light-surface-container-low rounded-sm px-gutter-md py-gutter-sm">
+                  &#34;HP Oppo A5 layar pecah, Rina 0812xxx, 450rb DP 150rb&#34;
+                </p>
+                <div class="grid grid-cols-2 gap-gutter-xs">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pelanggan</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface text-right">Rina (0812xxx)</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Unit &amp; keluhan</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface text-right">Oppo A5, layar pecah</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Total / Sudah DP</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-cekservis-teal text-right tabular-nums">Rp450.000 / DP Rp150.000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Katalog Produk -->
+      <section id="produk" class="px-page-margin-mobile py-section-sm bg-light-surface-container-low border-y border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Produk AI siap pakai</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Langsung dipakai tanpa instalasi rumit.</p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-lg">
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">CekServis</h3>
+                    <p data-design-text-token="label-md" class="font-label text-label-md text-light-cekservis-teal">Untuk konter HP, laptop &amp; servis elektronik</p>
+                  </div>
+                  <span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-cekservis-teal text-light-on-cekservis-teal font-label text-label-sm">LIVE</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ketik satu kalimat seperti chat, AI ubah jadi nota servis rapi dan link cek status di WhatsApp.</p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">cekservis.shaziadev.id</span>
+                <a href="https://cekservis.shaziadev.id" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full px-gutter-lg py-gutter-md rounded bg-light-cekservis-teal text-light-on-cekservis-teal font-label text-label-lg">Coba gratis</a>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Cek KBLI</h3>
+                    <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Untuk notaris &amp; biro jasa pendirian PT</p>
+                  </div>
+                  <span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Segera hadir</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Asisten AI pencari kode KBLI &amp; penentu syarat izin OSS otomatis beserta draf penawaran harga.</p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">cekbli.shaziadev.id</span>
+                <a href="https://wa.me/6285189260535?text=Halo%20Shazia%20Dev%2C%20kabari%20saya%20saat%20Cek%20KBLI%20rilis" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg">Kabari saya saat rilis</a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CekServis 3 Langkah -->
+      <section id="cekservis" class="px-page-margin-mobile py-section-sm">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Cara kerja CekServis di konter</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Pelanggan cek status sendiri di WhatsApp, konter tidak lagi sibuk angkat telepon.</p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-md">
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. Ketik seperti chatting</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tulis satu kalimat saja, AI langsung merapikan nama, kerusakan, harga, dan DP.</p>
+              </div>
+              <div class="bg-light-surface-container-low rounded p-gutter-md">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">&#34;HP Oppo A5 layar pecah, Rina 0812xxx, 450rb DP 150rb&#34;</p>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. Kirim dari WhatsApp toko</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Kirim link nota sekali tap. Pelanggan tinggal balas &#34;cek&#34; untuk lihat progres servis.</p>
+              </div>
+              <div class="bg-light-surface-container-low rounded p-gutter-md">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Status Oppo A5: Selesai, siap diambil. Sisa Rp300.000.</p>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3. Lihat antrean di dashboard</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Pantau semua perangkat yang masuk, dikerjakan, atau siap diambil dalam satu layar.</p>
+              </div>
+              <div class="bg-light-surface-container-low rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Rina — Oppo A5</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-cekservis-teal">Selesai</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Budi — Asus X441</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Dikerjakan</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Harga CekServis -->
+      <section class="px-page-margin-mobile py-section-sm bg-light-surface-container-low border-y border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Harga CekServis</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Isi ulang kuota kapan saja, bayar langsung pakai QRIS.</p>
+          </div>
+
+          <div class="bg-light-cekservis-teal text-light-on-cekservis-teal rounded-lg p-gutter-lg">
+            <p data-design-text-token="title-md" class="font-title text-title-md tabular-nums">Mulai gratis: 10 nota + 20 pesan AI</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Servis Kecil</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">25 nota + 50 pesan AI</p>
+              </div>
+              <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-cekservis-teal tabular-nums">Rp10.000</p>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-cekservis-teal rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Servis Harian</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums text-balance">55 nota + 110 pesan AI</p>
+              </div>
+              <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-cekservis-teal tabular-nums">Rp20.000</p>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Servis Ramai</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums text-balance">120 nota + 240 pesan AI</p>
+              </div>
+              <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-cekservis-teal tabular-nums">Rp40.000</p>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Servis Besar</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums text-balance">260 nota + 520 pesan AI</p>
+              </div>
+              <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-cekservis-teal tabular-nums">Rp80.000</p>
+            </article>
+          </div>
+
+          <a href="https://cekservis.shaziadev.id" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full px-gutter-lg py-gutter-md rounded bg-light-cekservis-teal text-light-on-cekservis-teal font-label text-label-lg">Coba gratis</a>
+        </div>
+      </section>
+
+      <!-- Cek KBLI Section -->
+      <section id="cekkbli" class="px-page-margin-mobile py-section-sm">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface text-balance">Tidak perlu lagi bongkar ratusan halaman aturan KBLI</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Khusus notaris dan biro jasa pendirian PT. Setiap hasil dicocokkan langsung ke buku resmi KBLI 2020 &amp; 2025 agar akurat dan tidak mengarang kode.</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. Tempel deskripsi usaha klien</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Salin penjelasan singkat rencana usaha dari chat calon klien Anda.</p>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. Dapat kode KBLI &amp; syarat izin OSS</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dicek berlapis ke referensi resmi KBLI 2020 &amp; 2025 sehingga kode tepat dan daftar syarat izin OSS langsung keluar.</p>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3. Terima draf penawaran harga</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Draf proposal biaya langsung siap dikirim ke klien tanpa ketik ulang.</p>
+            </div>
+          </div>
+
+          <a href="https://wa.me/6285189260535?text=Halo%20Shazia%20Dev%2C%20kabari%20saya%20saat%20Cek%20KBLI%20rilis" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg">Kabari saya saat rilis</a>
+        </div>
+      </section>
+
+      <!-- Jasa Solusi AI Custom -->
+      <section id="jasa-custom" class="px-page-margin-mobile py-section-sm bg-light-surface-container-low border-t border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Solusi AI custom untuk usaha Anda</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Kami buatkan sistem AI khusus yang mengikuti cara kerja tim Anda sendiri.</p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-md">
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Asisten WhatsApp pelanggan</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Membalas chat pelanggan otomatis lalu mencatat data pesanan langsung ke sistem Anda.</p>
+            </article>
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Dokumen jadi dari satu kalimat</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Buat nota, penawaran harga, atau surat resmi rapi hanya dari catatan singkat.</p>
+            </article>
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cari jawaban dari SOP &amp; regulasi</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Staf langsung dapat jawaban akurat dari dokumen aturan atau SOP perusahaan yang tebal.</p>
+            </article>
+          </div>
+
+          <div class="bg-light-primary text-light-on-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-balance">Ceritakan kerjaan meja yang paling menyita waktu</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md">Konsultasi langsung lewat WhatsApp, kami bantu petakan solusinya.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <a href="https://wa.me/6285189260535" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-gutter-md rounded bg-light-whatsapp text-light-on-whatsapp font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+                <span>Chat WhatsApp</span>
+              </a>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-center tabular-nums">0851-8926-0535</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="px-page-margin-mobile py-gutter-xl bg-light-surface border-t border-light-outline-variant">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">shaziadev</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">shaziadev.id</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a href="#cekservis" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">CekServis</a>
+          <a href="#cekkbli" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">Cek KBLI</a>
+          <a href="#jasa-custom" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">Jasa Custom</a>
+          <a href="https://wa.me/6285189260535" target="_blank" rel="noopener" class="font-label text-label-md text-light-whatsapp tabular-nums">WhatsApp 0851-8926-0535</a>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">© 2026 Shazia Dev.</p>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

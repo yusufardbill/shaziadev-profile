@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --primary: #166534; --surface: #faf9f6; --surface-low: #f2f0ea; --white: #ffffff;
+    --ink: #1c1917; --muted: #57534e; --outline: #e5e5e0; --teal: #00685f; --navy: #1e3a8a; --chip: #e5e5e0;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { background: var(--surface); color: var(--ink); font-family: "Plus Jakarta Sans", sans-serif; }
+  .og { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 48px; height: 100%; padding: 64px; align-items: center; }
+  .left { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 30px; }
+  .mark { width: 48px; height: 48px; border-radius: 10px; }
+  h1 { font-weight: 800; font-size: 56px; line-height: 64px; letter-spacing: -1px; }
+  .url { font-size: 24px; font-weight: 600; color: var(--primary); }
+  .cards { display: flex; flex-direction: column; gap: 20px; }
+  .card { background: var(--white); border: 1px solid var(--outline); border-radius: 18px; padding: 24px 26px; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .name { font-size: 28px; font-weight: 700; }
+  .for { font-size: 18px; font-weight: 600; margin-top: 6px; }
+  .badge { padding: 6px 14px; border-radius: 999px; font-size: 16px; font-weight: 700; }
+  .live { background: var(--teal); color: var(--white); }
+  .soon { background: #dbeafe; color: var(--navy); }
+</style>
+</head>
+<body>
+  <div class="og">
+    <div class="left">
+      <p class="brand"><img class="mark" src="../../public/logo-128.png" alt="">shaziadev</p>
+      <h1>Kami meluncurkan produk AI untuk kerjaan meja yang berulang</h1>
+      <p class="url">shaziadev.id</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="head"><p class="name">CekServis</p><span class="badge live">Live</span></div>
+        <p class="for" style="color: var(--teal)">Untuk konter HP, laptop &amp; servis elektronik</p>
+      </div>
+      <div class="card">
+        <div class="head"><p class="name">Cek KBLI</p><span class="badge soon">Segera hadir</span></div>
+        <p class="for" style="color: var(--navy)">Untuk notaris &amp; biro jasa pendirian PT</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

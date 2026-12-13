@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import { WA_IDEA } from '../data/site';
+
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<article class="card idea" data-reveal data-idea>
+  <div class="idea__top">
+    {!compact && <span class="idea__icon"><Icon name="plus" size={24} /></span>}
+    <div class="idea__text">
+      <h3 class="h-sm">Produk berikutnya sedang dibangun</h3>
+      <p class="muted">Punya kerjaan berulang yang ingin di-AI-kan? Usulkan ide Anda ke tim kami.</p>
+    </div>
+  </div>
+  <a href={WA_IDEA} target="_blank" rel="noopener" class="btn btn--sm btn--outline btn--block" data-umami-event="usulkan-ide">
+    <Icon name="chat" size={18} /><span>Usulkan ide</span>
+  </a>
+</article>

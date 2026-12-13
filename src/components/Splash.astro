@@ -1,0 +1,41 @@
+---
+// Animasi pembuka beranda (sekitar 2,8 detik):
+//  1. logo SD tersusun, dengan cahaya hijau lembut di belakangnya
+//  2. wordmark asli (dari big_logo.jpeg) terbuka dari kiri ke kanan, buram ke tajam
+//  3. kilau menyapu tulisan, garis hijau terisi
+//  4. layar terangkat dan halaman masuk
+// Hanya sekali per sesi (tambahkan ?intro di URL untuk memutar ulang), bisa dilewati dengan klik/tombol,
+// dan tidak tampil kalau pengguna mematikan animasi atau JavaScript tidak jalan.
+import logoMark from '../assets/logo-mark.svg?raw';
+---
+<div class="opening" aria-hidden="true">
+  <div class="opening__glow"></div>
+  <div class="opening__inner">
+    <div class="opening__mark" set:html={logoMark} />
+    <div class="opening__word">
+      <!-- src diisi script di bawah hanya kalau pembuka tampil, supaya pengunjung lain tidak ikut mengunduhnya. -->
+      <img data-src="/brand/wordmark.webp" alt="" width="872" height="216" decoding="sync" />
+      <span class="opening__shine"></span>
+    </div>
+    <span class="opening__bar"></span>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var d = document.documentElement;
+    if (!d.classList.contains('splash')) return;
+    var img = document.querySelector('.opening__word img');
+    if (img) img.src = img.getAttribute('data-src');
+    var done = false;
+    function finish(fast) {
+      if (done) return;
+      done = true;
+      if (fast) d.classList.add('splash-skip');
+      setTimeout(function () { d.classList.add('splash-done'); }, fast ? 450 : 0);
+    }
+    setTimeout(function () { finish(false); }, 2900);
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) {
+      window.addEventListener(ev, function () { finish(true); }, { once: true, passive: true });
+    });
+  })();
+</script>

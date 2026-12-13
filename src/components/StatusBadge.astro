@@ -1,0 +1,7 @@
+---
+import { statusLabel, themeStyle, type Product } from '../data/site';
+
+interface Props { product: Product; class?: string }
+const { product: p, class: cls } = Astro.props;
+---
+<span class:list={['badge pt', p.status === 'live' ? 'badge--accent' : 'badge--accent-soft', cls]} style={themeStyle(p)}>{statusLabel[p.status]}</span>
