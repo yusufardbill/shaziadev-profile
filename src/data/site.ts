@@ -14,6 +14,8 @@ export const WA_IDEA = waLink('Halo Shazia Dev, saya mau usulkan ide produk AI.'
 export const categories = {
   servis: 'Servis & Retail',
   legal: 'Legal & Perizinan',
+  tools: 'Tools UMKM & Kreator',
+  belajar: 'Pendidikan',
 } as const;
 export type CategoryId = keyof typeof categories;
 
@@ -22,7 +24,7 @@ export const statusLabel: Record<Status, string> = { live: 'Live', segera: 'Sege
 
 export type IconName =
   | 'chat' | 'users' | 'wrench' | 'rocket' | 'x' | 'check' | 'chevron'
-  | 'plus' | 'bell' | 'scale' | 'sun' | 'moon';
+  | 'plus' | 'bell' | 'scale' | 'sun' | 'moon' | 'box';
 
 export interface Screen { src: string; alt: string }
 
@@ -60,7 +62,10 @@ export interface Product {
   release: { date: string; title: string };
 }
 
-const shot = (name: string, alt: string): Screen => ({ src: `/screenshots/cekservis/${name}.webp`, alt });
+const shotOf = (product: string) => (name: string, alt: string): Screen => ({ src: `/screenshots/${product}/${name}.webp`, alt });
+const shot = shotOf('cekservis');
+const tbShot = shotOf('toolbox');
+const skdShot = shotOf('latihskd');
 
 export const products: Product[] = [
   {
@@ -135,6 +140,126 @@ export const products: Product[] = [
     ],
     closing: { title: 'Siap rapikan nota servis di konter Anda?', body: 'Mulai gratis 10 nota + 20 pesan AI, tanpa kartu kredit.' },
     release: { date: 'Des 2026', title: 'CekServis rilis' },
+  },
+  {
+    slug: 'toolbox',
+    name: 'Toolbox',
+    category: 'tools',
+    status: 'live',
+    theme: {
+      light: { accent: '#92400e', onAccent: '#ffffff', container: '#fef3c7', onContainer: '#451a03' },
+      dark: { accent: '#f5b85c', onAccent: '#2a1700', container: '#3d2a10', onContainer: '#fde2b5' },
+    },
+    icon: { type: 'symbol', name: 'box' },
+    forWho: 'UMKM, affiliate & kreator konten',
+    line: 'Micro-tools siap pakai untuk kerja harian. Sekali bayar pakai QRIS, tanpa langganan.',
+    heroLine: 'Ekstensi Chrome dan micro-tools siap pakai untuk kerja harian UMKM dan kreator. Bayar seikhlasnya pakai QRIS, file langsung bisa diunduh.',
+    priceNote: 'Mulai Rp2.000',
+    primary: { label: 'Lihat katalog', href: 'https://toolbox.shaziadev.id' },
+    ask: { label: 'Tanya via WhatsApp', href: waLink('Halo Shazia Dev, saya mau tanya tentang produk di Toolbox.') },
+    preview: { type: 'screens', hero: tbShot('katalog', 'Katalog Toolbox berisi ekstensi Chrome untuk UMKM dan kreator') },
+    problem: {
+      title: 'Dari kerja manual berulang ke satu klik',
+      before: [
+        'Posting konten yang sama satu per satu ke X, Threads, LinkedIn, dan Facebook',
+        'Link affiliate Shopee, TikTok Shop, dan Tokopedia tercecer di catatan dan chat',
+        'Tool sejenis rata-rata minta langganan bulanan, padahal dipakai sesekali',
+      ],
+      after: [
+        'Tulis sekali, postingan untuk semua kanal langsung siap dari browser',
+        'Link affiliate tersimpan rapi dan bisa diubah jadi postingan WhatsApp atau utas Threads',
+        'Sekali bayar seikhlasnya mulai Rp2.000, tool jadi milik Anda tanpa tagihan bulanan',
+      ],
+    },
+    steps: {
+      title: 'Cara kerja Toolbox',
+      intro: 'Pilih tool, bayar pakai QRIS, lalu unduh. Tanpa daftar akun dan tanpa keranjang belanja.',
+      items: [
+        {
+          title: 'Pilih tool di katalog',
+          body: 'Ada KirimSerentak, AffiliStash, KirimLeads WA, EstafetKonteks, dan tool lain. Sebagian bisa diambil gratis.',
+          screen: tbShot('katalog', 'Katalog Toolbox'),
+        },
+        {
+          title: 'Lihat detail, lalu beli',
+          body: 'Setiap tool punya penjelasan, gambar, dan langkah pakai. Tekan "Beli Sekarang" kalau sudah cocok.',
+          screen: tbShot('detail', 'Halaman detail tool KirimSerentak'),
+        },
+        {
+          title: 'Bayar seikhlasnya, langsung unduh',
+          body: 'Cukup isi nama, pilih nominal, lalu bayar pakai QRIS dari DANA, GoPay, OVO, atau m-banking. Setelah pembayaran terverifikasi, link unduhan dan panduan instalasi langsung muncul.',
+          screen: tbShot('checkout', 'Halaman checkout Toolbox dengan pilihan nominal seikhlasnya'),
+        },
+      ],
+    },
+    faq: [
+      { q: 'Berapa harganya?', a: 'Kebanyakan tool bisa dibayar seikhlasnya mulai Rp2.000, dan ada juga yang gratis. Cukup sekali bayar, tanpa langganan.' },
+      { q: 'Perlu bikin akun?', a: 'Tidak perlu. Cukup isi nama saat checkout. Email boleh dikosongkan.' },
+      { q: 'Bayarnya pakai apa?', a: 'QRIS, jadi bisa dari DANA, GoPay, OVO, atau aplikasi m-banking. Pembayaran diverifikasi otomatis.' },
+      { q: 'Kalau link unduhannya hilang?', a: 'Link unduhan berlaku 72 jam. Kalau ada kendala, hubungi kami lewat WhatsApp dan kami bantu sampai tool-nya jalan.' },
+      { q: 'Tool-nya jalan di mana?', a: 'Sebagian besar berupa ekstensi Google Chrome di laptop atau PC. Panduan instalasinya muncul begitu pembayaran selesai.' },
+    ],
+    closing: { title: 'Cari tool yang pas untuk kerja harian Anda?', body: 'Lihat katalog Toolbox. Ada yang gratis, sisanya bayar seikhlasnya mulai Rp2.000.' },
+    release: { date: 'Des 2026', title: 'Toolbox, katalog micro-tools UMKM & kreator' },
+  },
+  {
+    slug: 'latihskd',
+    name: 'LatihSKD',
+    category: 'belajar',
+    status: 'live',
+    theme: {
+      light: { accent: '#2e4057', onAccent: '#ffffff', container: '#e3e8ee', onContainer: '#1c2836' },
+      dark: { accent: '#8faac8', onAccent: '#191816', container: '#263240', onContainer: '#d6e2ef' },
+    },
+    icon: { type: 'image', src: '/products/latihskd.svg' },
+    forWho: 'Pelamar CPNS yang menyiapkan SKD',
+    line: 'Latihan SKD CPNS di HP: TWK, TIU, TKP, bisa langsung main tanpa daftar.',
+    heroLine: 'Latihan SKD CPNS yang nyaman di HP. Simulasi CAT 110 soal, latihan santai per checkpoint, dan pangkat yang naik setiap kamu berlatih.',
+    priceNote: 'Mulai gratis',
+    primary: { label: 'Latihan gratis', href: 'https://latihskd.shaziadev.id' },
+    ask: { label: 'Tanya via WhatsApp', href: waLink('Halo Shazia Dev, saya mau tanya tentang LatihSKD.') },
+    preview: { type: 'screens', hero: skdShot('soal', 'Soal TWK di layar latihan LatihSKD') },
+    problem: {
+      title: 'Dari tumpukan PDF soal ke latihan yang bikin balik lagi',
+      before: [
+        'Latihan dari PDF soal yang tidak nyaman dibaca di HP',
+        'Tidak tahu subtes mana yang masih di bawah ambang batas',
+        'Aplikasi latihan minta daftar dan langganan sebelum bisa mencoba',
+      ],
+      after: [
+        'Soal tampil rapi di HP, progres tersimpan otomatis dan tetap jalan saat sinyal jelek',
+        'Hasil per subtes dibandingkan dengan ambang batas TWK 65, TIU 80, TKP 166',
+        'Langsung latihan tanpa daftar. Simulasi pertama gratis',
+      ],
+    },
+    steps: {
+      title: 'Cara kerja LatihSKD',
+      intro: 'Latihan dibagi jadi langkah kecil supaya enak dicicil setiap hari.',
+      items: [
+        {
+          title: 'Pilih paket di jalur latihan',
+          body: 'Mulai dari Simulasi CAT #1 sebagai tes diagnosa. Pangkat dan XP naik setiap kamu menyelesaikan latihan.',
+          screen: skdShot('jalur', 'Beranda LatihSKD dengan pangkat dan jalur paket'),
+        },
+        {
+          title: 'Cicil per checkpoint',
+          body: 'Setiap paket punya peta: checkpoint 20 soal dengan jeda mini game di antaranya, lalu Simulasi CAT di akhir.',
+          screen: skdShot('peta', 'Peta checkpoint satu paket LatihSKD'),
+        },
+        {
+          title: 'Kerjakan soal, buka pembahasan',
+          body: 'Jawaban langsung dicek dan pembahasan dibuka per soal. Di Simulasi CAT, timer 100 menit jalan seperti ujian asli.',
+          screen: skdShot('soal', 'Layar soal LatihSKD'),
+        },
+      ],
+    },
+    faq: [
+      { q: 'Perlu daftar atau install aplikasi?', a: 'Tidak perlu. LatihSKD dibuka dari browser HP dan bisa dipasang ke layar utama. Progres tersimpan di HP kamu.' },
+      { q: 'Gratis?', a: 'Simulasi CAT pertama (110 soal) gratis dan berfungsi sebagai tes diagnosa. Bundle latihan tambahan nanti bisa dibeli putus pakai QRIS, tanpa langganan.' },
+      { q: 'Ada versi untuk laptop?', a: 'LatihSKD bisa dibuka dari browser laptop juga. Kalau mau latihan offline di Chrome, ambil gratis LatihSKD Seri 01 di Toolbox: simulasi 110 soal dengan timer dan pembahasan.' },
+    ],
+    closing: { title: 'Siap latihan SKD dari HP?', body: 'Langsung mulai dari satu soal. Gratis, tanpa daftar.' },
+    release: { date: 'Des 2026', title: 'LatihSKD, latihan SKD CPNS di HP' },
   },
   {
     slug: 'cekkbli',
