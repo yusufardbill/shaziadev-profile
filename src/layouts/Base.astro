@@ -65,6 +65,8 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
     {umamiSrc && umamiId && (
       <script is:inline defer src={umamiSrc} data-website-id={umamiId} data-domains="shaziadev.id,www.shaziadev.id"></script>
     )}
+    <!-- Medama (self-hosted, tanpa cookie). Hanya di build produksi. -->
+    {import.meta.env.PROD && <script is:inline defer src="https://analytics.shaziadev.id/script.js"></script>}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
