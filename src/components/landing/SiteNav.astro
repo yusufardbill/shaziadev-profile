@@ -2,23 +2,26 @@
 import logoMark from '../../assets/logo-mark.svg?raw';
 import LangSwitch from './LangSwitch.astro';
 import { landing } from '../../data/landing.ts';
+import { articles } from '../../data/articles.ts';
 import type { Lang } from '../../data/site.ts';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; /** Halaman artikel: tautannya kembali ke beranda, tanpa pilihan bahasa. */ reading?: boolean }
+const { lang, reading = false } = Astro.props;
 const { nav, path } = landing[lang];
+const home = reading ? path : '';
 ---
 <div class="nav">
   <a class="wordmark" href={path} aria-label={nav.home}><Fragment set:html={logoMark} />shaziadev</a>
   <div class="nav__links">
     <nav aria-label={nav.label}>
       <ul>
-        <li><a href="#check">{nav.check}</a></li>
-        <li class="wide-only"><a href="#laporan">{nav.report}</a></li>
-        <li><a href="#paket">{nav.services}</a></li>
-        <li><a href="#produk">{nav.products}</a></li>
+        <li><a href={`${home}#check`}>{nav.check}</a></li>
+        <li class="wide-only"><a href={`${home}#laporan`}>{nav.report}</a></li>
+        <li><a href={`${home}#paket`}>{nav.services}</a></li>
+        <li><a href={`${home}#produk`}>{nav.products}</a></li>
+        {lang === 'id' && articles.length > 0 && <li class="wide-only"><a href="/artikel/">Artikel</a></li>}
       </ul>
     </nav>
-    <LangSwitch lang={lang} />
+    {!reading && <LangSwitch lang={lang} />}
   </div>
 </div>

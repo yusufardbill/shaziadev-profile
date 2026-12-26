@@ -1,4 +1,5 @@
 ---
+import { articles } from '../data/articles';
 import { products, productUrl, WA_PLAIN, WA_DISPLAY } from '../data/site';
 ---
 <footer class="footer">
@@ -10,6 +11,7 @@ import { products, productUrl, WA_PLAIN, WA_DISPLAY } from '../data/site';
     <nav class="footer__links" aria-label="Footer">
       {products.map((p) => <a href={productUrl(p)}>{p.name}</a>)}
       <a href="/#paket">Layanan</a>
+      {articles.length > 0 && <a href="/artikel/">Artikel</a>}
       <a href={WA_PLAIN} target="_blank" rel="noopener" class="text-wa" data-umami-event="wa-custom" data-umami-event-from="footer">WhatsApp {WA_DISPLAY}</a>
     </nav>
   </div>

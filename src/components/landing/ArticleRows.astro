@@ -1,0 +1,19 @@
+---
+// Baris artikel, terbaru dulu. Dipakai di beranda dan di /artikel/.
+import { articles } from '../../data/articles.ts';
+
+interface Props { limit?: number; heading?: 'h2' | 'h3' }
+const { limit, heading: H = 'h3' } = Astro.props;
+---
+<ul class="posts">
+  {articles.slice(0, limit).map((a) => (
+    <li class="post">
+      <time datetime={a.date}>{a.day}</time>
+      <div data-tulisan>
+        <H><a href={a.url}>{a.title}</a></H>
+        {a.summary && <p>{a.summary}</p>}
+      </div>
+      {a.cover && <img src={a.cover.src} width={a.cover.width} height={a.cover.height} alt="" loading="lazy" />}
+    </li>
+  ))}
+</ul>

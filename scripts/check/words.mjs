@@ -1,16 +1,26 @@
 // Sapaan, menu, dan gambar pratinjau di seluruh situs.
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
+import { samples } from './fake-shazydoc.mjs';
 import { check, openPage } from './helpers.mjs';
 
 const PRODUCTS = ['shazydoc', 'latihskd', 'toolbox'];
 
+// Judul, ringkasan, dan isi artikel adalah tulisan pemilik, jadi dilewati.
 check('words', async () => {
   const bad = [];
-  const pages = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html') && !f.startsWith('en/'));
-  if (pages.length !== 4) bad.push(`${pages.length} halaman Indonesia, harusnya 4`);
+  const pages = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('index.html') && !f.startsWith('en/'));
+  const expected = 4 + 1 + samples.length;
+  if (pages.length !== expected) bad.push(`${pages.length} halaman Indonesia, harusnya ${expected}`);
   for (const f of pages) {
-    const html = readFileSync(`dist/${f}`, 'utf8').replace(/%[0-9A-F]{2}/gi, (c) => (c === '%20' ? ' ' : c));
-    for (const m of html.matchAll(/.{0,50}\b(saya|anda)\b.{0,30}/gi)) bad.push(`${f}: ${m[0]}`);
+    const page = await openPage(`/${f.replace(/index\.html$/, '')}`, { noJs: true });
+    const own = await page.evaluate(() => {
+      const head = document.querySelector('.prose') ? '' : document.head.outerHTML;
+      document.querySelectorAll('[data-tulisan]').forEach((e) => e.remove());
+      return head + document.body.outerHTML;
+    });
+    const text = own.replace(/%[0-9A-F]{2}/gi, (c) => (c === '%20' ? ' ' : c));
+    for (const m of text.matchAll(/.{0,50}\b(saya|anda)\b.{0,30}/gi)) bad.push(`${f}: ${m[0]}`);
+    await page.close();
   }
   return bad;
 }, { needsDist: true });
