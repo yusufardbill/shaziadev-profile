@@ -1,8 +1,5 @@
 ---
 import { products, productUrl, WA_PLAIN, WA_DISPLAY } from '../data/site';
-
-interface Props { home?: boolean }
-const { home = false } = Astro.props;
 ---
 <footer class="footer">
   <div class="wrap footer__row">
@@ -12,7 +9,7 @@ const { home = false } = Astro.props;
     </div>
     <nav class="footer__links" aria-label="Footer">
       {products.map((p) => <a href={productUrl(p)}>{p.name}</a>)}
-      <a href={home ? '#jasa-custom' : '/#jasa-custom'}>Jasa Custom</a>
+      <a href="/#paket">Layanan</a>
       <a href={WA_PLAIN} target="_blank" rel="noopener" class="text-wa" data-umami-event="wa-custom" data-umami-event-from="footer">WhatsApp {WA_DISPLAY}</a>
     </nav>
   </div>

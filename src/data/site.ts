@@ -1,5 +1,5 @@
 // Satu sumber data untuk seluruh katalog.
-// Produk baru = tambah satu objek di `products`. Halaman /produk/<slug> dibuat otomatis.
+// Produk baru = tambah satu objek di `products`. Halaman /produk/<slug> dan kartunya di beranda dibuat otomatis.
 
 export const WA_NUMBER = '6285189260535';
 export const WA_DISPLAY = '0851-8926-0535';
@@ -8,8 +8,7 @@ export const waLink = (text?: string) =>
   `https://wa.me/${WA_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 
 export const WA_PLAIN = waLink();
-export const WA_CUSTOM = waLink('Halo Shazia Dev, saya mau diskusi solusi AI custom untuk usaha saya.');
-export const WA_IDEA = waLink('Halo Shazia Dev, saya mau usulkan ide produk AI.');
+export const WA_IDEA = waLink('Halo Shazia Dev, mau usulkan ide produk AI.');
 
 export const categories = {
   dokumen: 'Catatan & Dokumentasi',
@@ -60,7 +59,6 @@ export interface Product {
   };
   faq: { q: string; a: string }[];
   closing: { title: string; body: string };
-  release: { date: string; title: string };
   /** Bagian "Produk" di beranda, dua bahasa. */
   landing: { shot: string; text: Record<Lang, { line: string; open: string; alt: string }> };
 }
@@ -82,11 +80,11 @@ export const products: Product[] = [
     },
     icon: { type: 'image', src: '/products/shazydoc.svg' },
     forWho: 'Developer, penulis & tim produk',
-    line: 'Catatan Markdown yang bisa dibaca dan ditulis AI Anda. Langsung pakai tanpa akun.',
-    heroLine: 'Catatan Markdown yang tersimpan di browser Anda dan bisa dibaca atau ditulis AI seperti Claude, Cursor, dan Codex. Langsung pakai tanpa akun.',
+    line: 'Catatan Markdown yang bisa dibaca dan ditulis AI-mu. Langsung pakai tanpa akun.',
+    heroLine: 'Catatan Markdown yang tersimpan di browsermu dan bisa dibaca atau ditulis AI seperti Claude, Cursor, dan Codex. Langsung pakai tanpa akun.',
     priceNote: 'Mulai gratis',
     primary: { label: 'Coba gratis', href: 'https://shazydoc.cloud' },
-    ask: { label: 'Tanya via WhatsApp', href: waLink('Halo Shazia Dev, saya mau tanya tentang Shazydoc.') },
+    ask: { label: 'Tanya via WhatsApp', href: waLink('Halo Shazia Dev, mau tanya tentang Shazydoc.') },
     preview: shazyShot('editor', 'Catatan rencana rilis di editor Shazydoc, lengkap dengan checklist dan diagram'),
     problem: {
       title: 'Dari dokumen tercecer ke satu sumber yang dipahami AI',
@@ -97,7 +95,7 @@ export const products: Product[] = [
       ],
       after: [
         'Semua catatan ada di satu tempat, rapi dengan tag dan link antar catatan',
-        'AI membaca catatan Anda langsung lewat MCP, tanpa salin tempel',
+        'AI membaca catatanmu langsung lewat MCP, tanpa salin tempel',
         'Template siap pakai untuk PRD, ADR, laporan bug, notulen, dan lainnya',
       ],
     },
@@ -107,7 +105,7 @@ export const products: Product[] = [
       items: [
         {
           title: 'Buka dan langsung menulis',
-          body: 'Tulis dengan Markdown, lengkap dengan checklist, gambar, dan diagram Mermaid. Catatan tersimpan di browser Anda, tanpa perlu daftar.',
+          body: 'Tulis dengan Markdown, lengkap dengan checklist, gambar, dan diagram Mermaid. Catatan tersimpan di browsermu, tanpa perlu daftar.',
           screen: shazyShot('editor', 'Editor Shazydoc'),
         },
         {
@@ -116,22 +114,21 @@ export const products: Product[] = [
           screen: shazyShot('template', 'Daftar template di Shazydoc'),
         },
         {
-          title: 'Sambungkan ke AI Anda',
-          body: 'Masuk ke akun, nyalakan sinkronisasi, lalu hubungkan Claude, Cursor, atau Codex lewat MCP. Anda yang menentukan aksesnya: hanya baca, hanya mengusulkan, atau baca dan tulis.',
+          title: 'Sambungkan ke AI-mu',
+          body: 'Masuk ke akun, nyalakan sinkronisasi, lalu hubungkan Claude, Cursor, atau Codex lewat MCP. Kamu yang menentukan aksesnya: hanya baca, hanya mengusulkan, atau baca dan tulis.',
           screen: shazyShot('mcp', 'Panduan menghubungkan alat AI ke Shazydoc lewat MCP'),
         },
       ],
     },
     faq: [
-      { q: 'Perlu bikin akun?', a: 'Tidak perlu untuk menulis. Akun baru dibutuhkan kalau Anda mau sinkronisasi antar perangkat, bekerja dalam tim, atau menghubungkan AI.' },
-      { q: 'Gratis?', a: 'Ya, menulis di browser gratis tanpa batas jumlah catatan. Dengan akun gratis, Anda dapat sinkronisasi sampai 50 catatan atau 1 MB di 1 perangkat, plus 100 panggilan AI per hari. Harga paket Pro dan tim belum diumumkan.' },
-      { q: 'Catatan saya disimpan di mana?', a: 'Di browser Anda, dan tidak dikirim ke server selama sinkronisasi belum dinyalakan. Cadangkan secara berkala lewat menu backup, karena catatan ikut hilang kalau data browser dihapus.' },
-      { q: 'Apakah AI bisa menghapus catatan saya?', a: 'Tidak. AI tidak bisa menghapus catatan. Kalau Anda memberi akses tulis, versi lama tetap tersimpan di riwayat dan bisa dikembalikan.' },
+      { q: 'Perlu bikin akun?', a: 'Tidak perlu untuk menulis. Akun baru dibutuhkan kalau kamu mau sinkronisasi antar perangkat, bekerja dalam tim, atau menghubungkan AI.' },
+      { q: 'Gratis?', a: 'Ya, menulis di browser gratis tanpa batas jumlah catatan. Dengan akun gratis, kamu dapat sinkronisasi sampai 50 catatan atau 1 MB di 1 perangkat, plus 100 panggilan AI per hari. Harga paket Pro dan tim belum diumumkan.' },
+      { q: 'Catatannya disimpan di mana?', a: 'Di browsermu, dan tidak dikirim ke server selama sinkronisasi belum dinyalakan. Cadangkan secara berkala lewat menu backup, karena catatan ikut hilang kalau data browser dihapus.' },
+      { q: 'Apakah AI bisa menghapus catatan?', a: 'Tidak. AI tidak bisa menghapus catatan. Kalau kamu memberi akses tulis, versi lama tetap tersimpan di riwayat dan bisa dikembalikan.' },
       { q: 'Tampilannya bahasa Indonesia?', a: 'Tampilan aplikasinya berbahasa Inggris, tetapi isi catatan bebas pakai bahasa apa saja.' },
-      { q: 'Bisa dipasang di server sendiri?', a: 'Bisa. Kode Shazydoc berlisensi AGPL-3.0 dan bisa dijalankan di server Anda sendiri.' },
+      { q: 'Bisa dipasang di server sendiri?', a: 'Bisa. Kode Shazydoc berlisensi AGPL-3.0 dan bisa dijalankan di servermu sendiri.' },
     ],
-    closing: { title: 'Siap punya catatan yang dipahami AI Anda?', body: 'Buka Shazydoc dan langsung menulis. Gratis, tanpa daftar.' },
-    release: { date: 'Des 2026', title: 'Shazydoc, catatan Markdown untuk Anda dan AI' },
+    closing: { title: 'Siap punya catatan yang dipahami AI-mu?', body: 'Buka Shazydoc dan langsung menulis. Gratis, tanpa daftar.' },
     landing: {
       shot: '/screenshots/shazydoc/editor.webp',
       text: {
@@ -155,7 +152,7 @@ export const products: Product[] = [
     heroLine: 'Latihan SKD CPNS yang nyaman di HP. Simulasi CAT 110 soal, latihan santai per checkpoint, dan pangkat yang naik setiap kamu berlatih.',
     priceNote: 'Mulai gratis',
     primary: { label: 'Latihan gratis', href: 'https://latihskd.shaziadev.id' },
-    ask: { label: 'Tanya via WhatsApp', href: waLink('Halo Shazia Dev, saya mau tanya tentang LatihSKD.') },
+    ask: { label: 'Tanya via WhatsApp', href: waLink('Halo Shazia Dev, mau tanya tentang LatihSKD.') },
     preview: skdShot('soal', 'Soal TWK di layar latihan LatihSKD'),
     problem: {
       title: 'Dari tumpukan PDF soal ke latihan yang bikin balik lagi',
@@ -197,7 +194,6 @@ export const products: Product[] = [
       { q: 'Ada versi untuk laptop?', a: 'LatihSKD bisa dibuka dari browser laptop juga. Kalau mau latihan offline di Chrome, ambil gratis LatihSKD Seri 01 di Toolbox: simulasi 110 soal dengan timer dan pembahasan.' },
     ],
     closing: { title: 'Siap latihan SKD dari HP?', body: 'Langsung mulai dari satu soal. Gratis, tanpa daftar.' },
-    release: { date: 'Des 2026', title: 'LatihSKD, latihan SKD CPNS di HP' },
     landing: {
       shot: '/screenshots/latihskd/jalur.webp',
       text: {
@@ -221,7 +217,7 @@ export const products: Product[] = [
     heroLine: 'Ekstensi Chrome dan micro-tools siap pakai untuk kerja harian UMKM dan kreator. Bayar seikhlasnya pakai QRIS, file langsung bisa diunduh.',
     priceNote: 'Mulai Rp2.000',
     primary: { label: 'Lihat katalog', href: 'https://toolbox.shaziadev.id' },
-    ask: { label: 'Tanya via WhatsApp', href: waLink('Halo Shazia Dev, saya mau tanya tentang produk di Toolbox.') },
+    ask: { label: 'Tanya via WhatsApp', href: waLink('Halo Shazia Dev, mau tanya tentang produk di Toolbox.') },
     preview: tbShot('katalog', 'Katalog Toolbox berisi ekstensi Chrome untuk UMKM dan kreator'),
     problem: {
       title: 'Dari kerja manual berulang ke satu klik',
@@ -233,7 +229,7 @@ export const products: Product[] = [
       after: [
         'Tulis sekali, postingan untuk semua kanal langsung siap dari browser',
         'Link affiliate tersimpan rapi dan bisa diubah jadi postingan WhatsApp atau utas Threads',
-        'Sekali bayar seikhlasnya mulai Rp2.000, tool jadi milik Anda tanpa tagihan bulanan',
+        'Sekali bayar seikhlasnya mulai Rp2.000, tool jadi milikmu tanpa tagihan bulanan',
       ],
     },
     steps: {
@@ -264,8 +260,7 @@ export const products: Product[] = [
       { q: 'Kalau link unduhannya hilang?', a: 'Link unduhan berlaku 72 jam. Kalau ada kendala, hubungi kami lewat WhatsApp dan kami bantu sampai tool-nya jalan.' },
       { q: 'Tool-nya jalan di mana?', a: 'Sebagian besar berupa ekstensi Google Chrome di laptop atau PC. Panduan instalasinya muncul begitu pembayaran selesai.' },
     ],
-    closing: { title: 'Cari tool yang pas untuk kerja harian Anda?', body: 'Lihat katalog Toolbox. Ada yang gratis, sisanya bayar seikhlasnya mulai Rp2.000.' },
-    release: { date: 'Des 2026', title: 'Toolbox, katalog micro-tools UMKM & kreator' },
+    closing: { title: 'Cari tool yang pas untuk kerja harianmu?', body: 'Lihat katalog Toolbox. Ada yang gratis, sisanya bayar seikhlasnya mulai Rp2.000.' },
     landing: {
       shot: '/screenshots/toolbox/katalog.webp',
       text: {

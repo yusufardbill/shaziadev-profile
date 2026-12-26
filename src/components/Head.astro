@@ -1,5 +1,8 @@
 ---
 // Isi <head> yang sama untuk semua halaman: ikon, pratinjau tautan, dan pencatat kunjungan.
+// Tanpa ogImage, halaman memakai pratinjau beranda Indonesia.
+import { landing } from '../data/landing.ts';
+
 interface Props {
   title: string;
   description: string;
@@ -12,9 +15,9 @@ const {
   title,
   description,
   themeColor,
-  ogImage = '/og.png',
-  ogAlt = 'Shazia Dev: kami meluncurkan produk AI untuk kerjaan meja yang berulang.',
-  ogLocale = 'id_ID',
+  ogImage = landing.id.ogImage,
+  ogAlt = landing.id.ogAlt,
+  ogLocale = landing.id.ogLocale,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(ogImage, Astro.site);

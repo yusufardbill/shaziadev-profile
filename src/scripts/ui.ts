@@ -1,4 +1,4 @@
-// Interaksi kecil untuk seluruh situs. Semua konten tetap tampil walau script ini gagal:
+// Interaksi kecil untuk halaman produk. Semua konten tetap tampil walau script ini gagal:
 // elemen hanya disembunyikan di CSS saat <html> punya class .js, dan langsung dimunculkan di sini.
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,50 +30,7 @@ function initReveal() {
   els.forEach((el) => io.observe(el));
 }
 
-/* 2. Filter katalog, dengan animasi geser (FLIP) */
-function initFilter() {
-  const bar = document.querySelector<HTMLElement>('[data-filters]');
-  const grid = document.querySelector<HTMLElement>('[data-catalog]');
-  if (!bar || !grid) return;
-  const cards = Array.from(grid.querySelectorAll<HTMLElement>('.pcard'));
-
-  const matches = (el: HTMLElement, f: string) =>
-    f === 'all' || el.dataset.status === f || el.dataset.category === f;
-
-  bar.addEventListener('click', (ev) => {
-    const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
-    if (!btn) return;
-    const f = btn.dataset.filter!;
-    bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-
-    const items = Array.from(grid.children) as HTMLElement[];
-    const before = new Map(items.map((el) => [el, el.getBoundingClientRect()]));
-    cards.forEach((c) => (c.hidden = !matches(c, f)));
-    const empty = grid.querySelector<HTMLElement>('[data-empty]');
-    if (empty) empty.hidden = cards.some((c) => !c.hidden);
-    if (reduce) return;
-
-    items.forEach((el) => {
-      if (el.hidden) return;
-      const a = before.get(el)!;
-      const b = el.getBoundingClientRect();
-      const wasHidden = a.width === 0 && a.height === 0;
-      if (wasHidden) {
-        el.animate(
-          [{ opacity: 0, transform: 'scale(0.96)' }, { opacity: 1, transform: 'none' }],
-          { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' },
-        );
-      } else if (a.left !== b.left || a.top !== b.top) {
-        el.animate(
-          [{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: 'none' }],
-          { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' },
-        );
-      }
-    });
-  });
-}
-
-/* 3. "Cara kerja": layar di panel sticky ikut berganti sesuai langkah yang sedang dibaca */
+/* 2. "Cara kerja": layar di panel sticky ikut berganti sesuai langkah yang sedang dibaca */
 function initSteps() {
   const wrap = document.querySelector<HTMLElement>('[data-steps]');
   if (!wrap || !('IntersectionObserver' in window)) return;
@@ -94,7 +51,7 @@ function initSteps() {
   steps.forEach((s) => io.observe(s));
 }
 
-/* 4. Mode terang/gelap. Saat diganti, tema baru menyebar melingkar dari tombolnya. */
+/* 3. Mode terang/gelap. Saat diganti, tema baru menyebar melingkar dari tombolnya. */
 function initTheme() {
   const root = document.documentElement;
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
@@ -137,5 +94,4 @@ function initTheme() {
 
 initTheme();
 initReveal();
-initFilter();
 initSteps();

@@ -1,6 +1,6 @@
-# Shazia Dev: katalog produk
+# Shazia Dev
 
-Situs statis untuk `shaziadev.id`: katalog semua produk AI Shazia Dev plus halaman detail per produk.
+Situs statis untuk `shaziadev.id`: beranda layanan (pre-launch check, review kode, rawat server) dalam bahasa Indonesia (`/`) dan Inggris (`/en/`), plus satu halaman detail per produk.
 
 ## Jalankan
 
@@ -9,25 +9,45 @@ npm install
 npm run dev        # http://localhost:4321
 npm run build      # hasil di dist/
 npm run preview    # lihat hasil build
+npm test           # tes logika
+npm run check      # build, lalu periksa hasilnya di Google Chrome
 ```
+
+`npm run check -- anchors flow` menjalankan cek tertentu saja. `npm run check -- --base https://shaziadev.id` memeriksa situs yang sudah tayang, tanpa build.
+
+## Ubah beranda
+
+| Yang diubah | Tempatnya |
+|---|---|
+| Teks dan pesan WhatsApp, dua bahasa | `src/data/landing.ts` |
+| Laporan contoh dan diagramnya | `src/data/report/id.md` dan `en.md` |
+| Susunan bagian | `src/components/landing/` |
+| Warna, font, ukuran | `src/styles/landing/tokens.css` |
+
+- Teks harus ada di dua bahasa. Kalau satu kurang, build gagal dan menyebut nama teksnya.
+- Di laporan, kotak diagram ada di bagian atas berkas (`flow`), dan posisinya ditandai `<!-- alur -->`. Nomor temuan di diagram dan di tabel harus cocok, kalau tidak build gagal.
+- Pengunjung disapa "kamu". Kata "saya" dan "Anda" tidak dipakai, dan `npm run check` memeriksanya.
+- Tautan langsung: `/#check`, `/#laporan`, `/#paket`, `/#produk`. Tautan lama `/#jasa-custom` mendarat di `#paket`.
+
+Gambar papan di layar pertama (`src/assets/landing/`) dibuat dari HTML dan Blender. Cara membuatnya ulang ada di `design/landing-v3/README.md`. Setelah itu jalankan `npm run og`.
 
 ## Tambah atau ubah produk
 
 Semua isi ada di `src/data/site.ts`. Tambah satu objek di `products`, maka:
-- kartunya muncul di katalog, rak produk di hero, "Rilis terbaru", dan footer;
-- halaman `/produk/<slug>` dibuat otomatis (hero, sebelum/sesudah, cara kerja, harga, FAQ, produk lain);
-- chip filter kategori dan status muncul sendiri kalau ada lebih dari satu jenis.
+- produknya muncul di beranda (teks dan gambarnya dari `landing`) dan di footer;
+- halaman `/produk/<slug>` dibuat otomatis (hero, sebelum/sesudah, cara kerja, harga, FAQ, produk lain).
 
-Produk yang belum rilis (`status: 'segera'`) tidak menampilkan bagian harga.
+Halaman produk baru ada versi Indonesianya, jadi beranda Inggris langsung menuju aplikasinya.
 
 Gambar: screenshot di `public/screenshots/<produk>/`, ikon produk di `public/products/`.
 
 ## Animasi
 
-- **Pembuka:** logo Shazia Dev tersusun di beranda. Hanya sekali per sesi, bisa dilewati dengan klik. Logonya ada di `src/assets/logo-mark.svg`, dipecah dari `public/favicon.svg` per bagian (kurung, huruf SD, titik).
-- **Transisi halaman:** memakai View Transitions bawaan browser. Ikon, nama, dan gambar produk di kartu "terbang" ke halaman detail. Di browser yang belum mendukung, halaman berpindah biasa.
-- **Saat scroll:** konten muncul berurutan. Di "Cara kerja", layar HP ikut berganti sesuai langkah.
-- Semua animasi mati otomatis kalau pengguna mematikan animasi di HP/OS, dan konten tetap tampil walau JavaScript gagal.
+- **Papan di layar pertama** (`src/scripts/boards.ts`, three.js): satu aplikasi terpisah jadi empat lapisan, lalu diperiksa. Dimuat setelah halaman tampil.
+- **Gambar diam** menggantikan papan kalau gerak dikurangi, hemat data atau jaringan 3G ke bawah, 3D tidak tersedia, JavaScript mati, atau animasinya belum siap dalam 4 detik.
+- **Alur pesanan** (`src/scripts/flow-player.ts`): jalan saat diagramnya masuk layar dan lewat tombol putar ulang.
+- **Halaman produk** (`src/scripts/ui.ts`): konten muncul saat di-scroll, dan layar HP di "Cara kerja" berganti sesuai langkah. Pindah antarhalaman produk memakai View Transitions bawaan browser.
+- Semua animasi mati kalau pengguna mematikan gerak di HP/OS, dan konten tetap tampil walau JavaScript gagal.
 
 ## Deploy: Dokploy (VPS)
 
@@ -60,21 +80,22 @@ Isi sebagai **Build Args** di Dokploy (nilainya dipakai saat build, bukan saat j
 - `PUBLIC_UMAMI_SRC`, mis. `https://umami.shaziadev.id/script.js`
 - `PUBLIC_UMAMI_WEBSITE_ID`
 
-Kosong = tidak ada script tracking. Event klik: `lihat-produk`, `pesan-custom`, `cta-<slug>`, `wa-custom`, `wa-tanya`, `usulkan-ide`, dengan properti `from` untuk asal kliknya.
+Kosong = tidak ada script tracking. Event klik di halaman produk: `cta-<slug>`, `wa-custom`, `wa-tanya`, `usulkan-ide`, dengan properti `from` untuk asal kliknya.
 
 Catatan: situs ini tidak memasang cookie. Jangan tambahkan cookie di domain `.shaziadev.id`, karena akan ikut terkirim ke semua subdomain produk.
 
 ## Aset
 
 - `npm run icons`: buat `logo-64/128.png`, `favicon-32.png`, `apple-touch-icon.png` dari `public/favicon.svg`.
-- `npm run og`: buat `public/og.png` dari `scripts/og/og.html`.
+- `npm run og`: buat `public/og.png` dan `og-en.png` dari `scripts/og/og.html`, dengan judul dari `landing.ts`.
 
 Keduanya butuh Google Chrome terpasang.
 
 ## Mode gelap
 
-Mengikuti pengaturan perangkat pengunjung secara otomatis. Tombol matahari/bulan di header mengganti manual, dan pilihannya disimpan (`localStorage` key `sd-theme`). Token warna gelap ada di blok `:root[data-theme="dark"]` di `src/styles/site.css`. Warna gelap tiap produk ada di `theme.dark` di `site.ts`.
+Hanya di halaman produk. Mengikuti pengaturan perangkat pengunjung, dan tombol matahari/bulan di header menggantinya manual (`localStorage` key `sd-theme`). Token warna gelap ada di blok `:root[data-theme="dark"]` di `src/styles/site.css`, warna gelap tiap produk di `theme.dark` di `site.ts`. Beranda punya satu tampilan saja.
 
 ## Desain
 
-Acuan desain dari Google Stitch ada di `design/`: `design-v2.html` (terang) dan `dark-design-v3.html` (gelap). Font Plus Jakarta Sans, hijau `#166534` untuk Shazia Dev. Tiap produk punya warnanya sendiri (`theme` di `site.ts`), yang hanya dipakai di bagian milik produk itu. Semua token ada di `:root` di `src/styles/site.css` (CSS biasa, tanpa Tailwind).
+- **Beranda:** acuannya `design/landing-v3/` dan `docs/superpowers/specs/2026-12-26-landing-v3-design.md`. Font Rethink Sans dan Spline Sans Mono dari situs sendiri, hijau logo `#10442f`. Gayanya di `src/styles/landing/`, hanya dimuat oleh `src/layouts/Landing.astro`.
+- **Halaman produk:** acuannya dari Google Stitch, `design/design-v2.html` (terang) dan `design/dark-design-v3.html` (gelap). Font Plus Jakarta Sans, hijau `#166534`. Tiap produk punya warnanya sendiri (`theme` di `site.ts`). Gayanya di `src/styles/site.css`.
