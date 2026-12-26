@@ -57,7 +57,7 @@ Judul "Artikel". Terbaru di atas. Bentuknya baris ke bawah, bukan kotak sejajar.
 
 ### Artikel, `/artikel/<alamat>/`
 
-- Judul, tanggal terbit, gambar sampul kalau ada, isi, lalu tautan "Semua artikel".
+- Judul, tanggal terbit, gambar sampul kalau ada, isi, lalu tautan "Semua artikel". Shazydoc hanya menerima sampul yang sudah ada di tulisan, jadi sampul tampil besar di atas hanya kalau ia gambar pembukanya. Kalau letaknya di tengah, gambarnya tetap di sana dan tidak tampil dua kali.
 - Kalau artikel diperbarui di hari lain, tampil "Diperbarui 28 Desember 2026" **(usul)**.
 - Ditutup dengan ajakan yang sama seperti beranda: "Aplikasimu mau release kapan?" dan tombol "Minta pre-launch check".
 - Gaya sama dengan beranda: hijau logo, Rethink Sans, Spline Sans Mono untuk kode. Lebar teks dibatasi supaya enak dibaca, sekitar 65 sampai 75 huruf per baris.
@@ -95,7 +95,7 @@ Menu dan bagian ini hanya ada kalau minimal satu artikel sudah terbit.
 
 - Tiap artikel punya judul, deskripsi, alamat kanonis, dan data terstruktur `Article` dengan tanggal terbit dan penerbit Shazia Dev.
 - Gambar pratinjau memakai sampul artikel, dipotong ke 1200x630. Tanpa sampul, memakai gambar pratinjau beranda **(usul)**.
-- Tanpa deskripsi dari Shazydoc, deskripsi diambil dari awal artikel **(usul)**.
+- Ringkasan yang dikosongkan diisi Shazydoc dengan 160 huruf pertama tulisan, sering terpotong di tengah kata. Itu dikenali dan tidak ditampilkan; deskripsi untuk Google diambil dari paragraf pertama.
 - `/sitemap.xml` memuat beranda dua bahasa, halaman produk, dan artikel. `/robots.txt` menunjuk ke sana.
 - `/artikel/rss.xml` memuat judul, ringkasan, tanggal, dan tautan. Tidak dibuat kalau belum ada artikel.
 

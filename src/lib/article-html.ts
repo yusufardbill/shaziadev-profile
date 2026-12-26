@@ -94,6 +94,8 @@ export async function articleHtml(markdown: string, pictures: Map<string, Pictur
     shikiConfig: { theme: 'github-light-high-contrast' },
     features: {
       frontmatter: false,
+      // --force harus tetap --force saat disalin. Shazydoc juga tidak mengubahnya.
+      smartPunctuation: false,
       gfm: { footnotes: { label: 'Catatan kaki', backLabel: 'Kembali ke tulisan, rujukan {reference}' } },
     },
     mdastPlugins: [beforeHtml(pictures)],
@@ -104,16 +106,17 @@ export async function articleHtml(markdown: string, pictures: Map<string, Pictur
 
 const ENTITIES: Record<string, string> = { lt: '<', gt: '>', quot: '"', apos: "'", amp: '&' };
 
+const decode = (html: string) =>
+  html.replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16))).replace(/&(lt|gt|quot|apos|amp);/g, (_, name) => ENTITIES[name]);
+
+/** Keterangan satu <img> dari articleHtml. */
+export const imageAlt = (tag: string) => decode(tag.match(/ alt="([^"]*)"/)?.[1] ?? '');
+
 /** Teks polos paragraf biasa pertama dari hasil articleHtml, untuk deskripsi. */
 export function excerpt(html: string, max = 155): string {
   const body = html.replace(/<(blockquote|pre|table|ul|ol|section)\b[\s\S]*?<\/\1>/g, '');
   for (const [, inner] of body.matchAll(/<p>([\s\S]*?)<\/p>/g)) {
-    const plain = inner
-      .replace(/<[^>]*>/g, '')
-      .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-      .replace(/&(lt|gt|quot|apos|amp);/g, (_, name) => ENTITIES[name])
-      .replace(/\s+/g, ' ')
-      .trim();
+    const plain = decode(inner.replace(/<(?:"[^"]*"|[^">])*>/g, '')).replace(/\s+/g, ' ').trim();
     if (!plain) continue;
     if (plain.length <= max) return plain;
     const cut = plain.slice(0, max);

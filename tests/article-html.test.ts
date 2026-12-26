@@ -42,7 +42,7 @@ test('tautan biasa tetap tautan', async () => {
 test('gambar dari Shazydoc memakai berkas situs', async () => {
   const out = await html(`![Layar "login"](img:${A})`);
   const tag = out.match(/<img[^>]*>/)![0];
-  for (const part of ['src="/artikel/gambar/aaaa.webp"', 'width="800"', 'height="450"', 'alt="Layar “login”"', 'loading="lazy"']) assert.ok(tag.includes(part), `${part} di ${tag}`);
+  for (const part of ['src="/artikel/gambar/aaaa.webp"', 'width="800"', 'height="450"', 'alt="Layar &quot;login&quot;"', 'loading="lazy"']) assert.ok(tag.includes(part), `${part} di ${tag}`);
   assert.match(await html(`[![x](img:${A})](https://a.id)`), /<a href="https:\/\/a\.id"><img [^>]*aaaa\.webp/);
 });
 
@@ -125,6 +125,10 @@ test('garis di awal artikel bukan data', async () => {
   assert.match(await html('---\n\nIsi\n\n---\n\nLagi'), /<hr>[\s\S]*Isi[\s\S]*<hr>[\s\S]*Lagi/);
 });
 
+test('tanda baca tidak diubah, supaya perintah bisa disalin', async () => {
+  assert.equal((await html(`Pakai --force "sekarang"... <a href='x'>`)).trim(), `<p>Pakai --force "sekarang"... &lt;a href='x'&gt;</p>`);
+});
+
 test('cuplikan diambil dari paragraf pertama', async () => {
   const cut = async (md: string, max?: number) => excerpt(await html(md), max);
   assert.equal(await cut(`## Judul\n\n![Alt](img:${A})\n\n> [!TIP]\n> bukan ini\n\nHalo **kamu** & \`<b>\` [di sini](https://a.id).\nLanjut\n\nKedua`), 'Halo kamu & <b> di sini. Lanjut');
@@ -132,4 +136,5 @@ test('cuplikan diambil dari paragraf pertama', async () => {
   assert.ok(long.length <= 155 && long.endsWith('kata…'), long);
   assert.equal(await cut('satu dua tiga', 9), 'satu dua…');
   assert.equal(await cut('## Hanya judul'), '');
+  assert.equal(await cut(`![Layar A > B](img:${A}) Halo dunia`), 'Halo dunia');
 });

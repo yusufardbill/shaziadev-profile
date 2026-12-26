@@ -21,7 +21,9 @@ const page = { title: `${a.title} | Shazia Dev`, description: a.metaDescription,
   </div>
   <article class="container">
     <div class="read">
-      {a.cover && <img class="cover" src={a.cover.src} width={a.cover.width} height={a.cover.height} alt="" />}
+      {a.opening && (
+        <img class="cover" src={a.opening.src} width={a.opening.width} height={a.opening.height} alt={a.opening.alt} style={`--ratio: ${a.opening.width / a.opening.height}; --own: ${a.opening.width}px`} />
+      )}
       <div class="prose" data-tulisan set:html={a.html} />
       <p class="back"><a href="/artikel/">Semua artikel</a></p>
     </div>

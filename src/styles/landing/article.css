@@ -17,8 +17,10 @@
 .read { max-width: 60rem; margin-inline: auto; }
 .top .read { padding-block: var(--space-2xl) var(--space-lg); } .top .read h1 { padding-top: var(--space-md); max-width: 18ch; }
 .top__date { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); color: var(--color-panel-soft); } .top__lead { margin-top: var(--space-lg); max-width: 40rem; font-size: var(--text-lead); line-height: 1.45; }
-.cover { width: 100%; margin-top: var(--space-2xl); border-radius: var(--radius-card); }
-.prose { padding-top: var(--space-2xl); font-size: 1.125rem; line-height: 1.65; overflow-wrap: break-word; }
+/* Tidak dibesarkan melebihi aslinya, dan tidak lebih tinggi dari layar. */
+.cover { width: min(100%, var(--own), 80svh * var(--ratio)); margin-top: var(--space-2xl); border-radius: var(--radius-card); }
+.prose { padding-top: var(--space-2xl); font-size: 1.125rem; line-height: 1.65; }
+.prose, .post p, .top__lead { overflow-wrap: anywhere; }
 .prose > * + * { margin-top: var(--space-lg); }
 .prose > :is(p, ul, ol, blockquote, h2, h3) { max-width: 42rem; }
 .prose h2 { margin-top: var(--space-2xl); font-size: var(--text-3xl); line-height: 1.1; } .prose h2 + * { margin-top: var(--space-md); }

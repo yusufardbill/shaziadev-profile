@@ -1,7 +1,8 @@
 // Artikel dari Shazydoc, dimuat sekali per build. Token dan alamatnya dibaca
 // dari lingkungan build, jadi tidak ikut ke halaman.
 import sharp from 'sharp';
-import { articleHtml, excerpt, type Picture } from '../lib/article-html.ts';
+import { articleHtml, excerpt, imageAlt, type Picture } from '../lib/article-html.ts';
+import { isOpening, withoutTitle } from '../lib/article-text.ts';
 import { fetchArticles, type RawArticle } from '../lib/shazydoc.ts';
 
 export interface Article {
@@ -9,7 +10,7 @@ export interface Article {
   /** /artikel/<slug>/ */
   url: string;
   title: string;
-  /** Ringkasan dari Shazydoc, boleh kosong. */
+  /** Ringkasan yang ditulis pemilik. Kosong kalau yang dikirim Shazydoc hanya salinan awal tulisan. */
   summary: string;
   /** Ringkasan, atau awal tulisan kalau kosong. */
   metaDescription: string;
@@ -20,6 +21,8 @@ export interface Article {
   /** Hanya kalau diperbarui setelah hari terbitnya. */
   updated: { date: string; day: string } | null;
   cover: Picture | null;
+  /** Gambar pembuka yang juga sampulnya. Sudah dikeluarkan dari html, supaya tidak tampil dua kali. */
+  opening: (Picture & { alt: string }) | null;
   /** Gambar pratinjau 1200x630, jalur dari akar situs. */
   ogImage: string | null;
   html: string;
@@ -43,13 +46,21 @@ const previews = new Map<string, string>();
 for (const [id, bytes] of images) {
   const name = id.slice(0, 16);
   try {
-    const { data, info } = await sharp(bytes, { animated: true })
-      .autoOrient()
-      .resize({ width: MAX_WIDTH, withoutEnlargement: true })
-      .webp({ quality: 82 })
-      .toBuffer({ resolveWithObject: true });
-    imageFiles.set(`${name}.webp`, data);
-    pictures.set(id, { src: `${FOLDER}${name}.webp`, width: info.width, height: info.pageHeight ?? info.height });
+    const { format, pages = 1, width, height } = await sharp(bytes).metadata();
+    if (pages > 1) {
+      // Gambar bergerak dipakai apa adanya: rekaman panjang terlalu besar untuk diolah ulang,
+      // dan Shazydoc sudah membatasi berkasnya sampai 2 MB.
+      imageFiles.set(`${name}.${format}`, bytes);
+      pictures.set(id, { src: `${FOLDER}${name}.${format}`, width, height });
+    } else {
+      const { data, info } = await sharp(bytes)
+        .autoOrient()
+        .resize({ width: MAX_WIDTH, withoutEnlargement: true })
+        .webp({ quality: 82 })
+        .toBuffer({ resolveWithObject: true });
+      imageFiles.set(`${name}.webp`, data);
+      pictures.set(id, { src: `${FOLDER}${name}.webp`, width: info.width, height: info.height });
+    }
     if (raw.some((a) => a.cover === id)) {
       const preview = await sharp(bytes).autoOrient().resize(1200, 630, { fit: 'cover' }).flatten({ background: '#ffffff' }).jpeg({ quality: 85 }).toBuffer();
       imageFiles.set(`${name}-og.jpg`, preview);
@@ -66,19 +77,32 @@ const day = (date: string) => longDate.format(new Date(`${date}T00:00:00Z`));
 /** Hari di Jakarta, YYYY-MM-DD. */
 const jakartaDate = (iso: string) => new Date(Date.parse(iso) + 7 * 3600_000).toISOString().slice(0, 10);
 
+const OPENING = /^<p>(<img (?:"[^"]*"|[^">])*>)<\/p>\s*/;
+
 async function toArticle(a: RawArticle): Promise<Article> {
-  const html = await articleHtml(a.markdown, pictures);
+  const markdown = withoutTitle(a.markdown, a.title);
+  let html = await articleHtml(markdown, pictures);
+  const cover = a.cover ? pictures.get(a.cover)! : null;
+  const summary = isOpening(a.description, markdown) ? '' : a.description;
+  // Sampul selalu gambar yang ada di tulisan. Kalau letaknya di tengah, biarkan di tempatnya.
+  const first = html.match(OPENING);
+  let opening: Article['opening'] = null;
+  if (cover && first?.[1].includes(` src="${cover.src}"`)) {
+    opening = { ...cover, alt: imageAlt(first[1]) };
+    html = html.slice(first[0].length);
+  }
   const updated = jakartaDate(a.updatedAt);
   return {
     slug: a.slug,
     url: `/artikel/${a.slug}/`,
     title: a.title,
-    summary: a.description,
-    metaDescription: a.description || excerpt(html) || a.title,
+    summary,
+    metaDescription: summary || excerpt(html) || a.description || a.title,
     date: a.publishedOn,
     day: day(a.publishedOn),
     updated: updated > a.publishedOn ? { date: updated, day: day(updated) } : null,
-    cover: a.cover ? pictures.get(a.cover)! : null,
+    cover,
+    opening,
     ogImage: a.cover ? previews.get(a.cover)! : null,
     html,
     hasDiagram: html.includes('<pre class="mermaid"'),

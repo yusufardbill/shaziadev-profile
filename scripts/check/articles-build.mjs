@@ -40,10 +40,15 @@ check('articles-build', async () => {
     for (const [got, want] of [
       [await size(ids.wide, '.webp'), 'webp 1600x600 1'],
       [await size(ids.small, '.webp'), 'webp 300x200 1'],
-      [await size(ids.moving, '.webp', { animated: true }), 'webp 120x80 2'],
+      [await size(ids.moving, '.gif', { animated: true }), 'gif 120x80 2'],
       [await size(ids.cover, '-og.jpg'), 'jpeg 1200x630 1'],
     ]) if (got !== want) say(`gambar ${got}, harusnya ${want}`);
     if (existsSync(join(outDir, 'artikel/gambar', `${ids.wide.slice(0, 16)}-og.jpg`))) say('gambar pratinjau dibuat untuk yang bukan sampul');
+  });
+  await run('rekaman panjang', { fake: { articles: [{ ...samples[2], use: [ids.recording], content_md: `![Rekaman](img:${ids.recording})` }] } }, ({ status, output, outDir, say }) => {
+    if (status !== 0) return say(output.slice(-500));
+    const html = readFileSync(join(outDir, 'artikel', samples[2].slug, 'index.html'), 'utf8');
+    if (!html.includes(`${ids.recording.slice(0, 16)}.gif" alt="Rekaman" width="1280" height="800"`)) say('GIF tidak tampil');
   });
   await run('gambar 404', { fake: { fail: (p) => (p === `/images/${ids.wide}` ? 404 : undefined) } }, mustFail(/404/));
   await run('daftar 403', { fake: { fail: (p) => (p === '/articles' ? 403 : undefined) } }, mustFail(/403/));

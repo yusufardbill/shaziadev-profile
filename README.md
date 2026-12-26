@@ -37,7 +37,8 @@ Gambar papan di layar pertama (`src/assets/landing/`) dibuat dari HTML dan Blend
 Artikel ditulis di [Shazydoc](https://shazydoc.cloud), bukan di repo ini. Di catatannya, pilih **Publish to site…**. Shazydoc lalu meminta Dokploy membangun ulang situs, dan artikelnya muncul di `/artikel/`, di beranda (tiga terbaru), di sitemap, dan di RSS. Memperbarui dan menarik artikel juga dari sana.
 
 - Hanya ada di sisi Indonesia. Selama belum ada artikel, menu, bagian beranda, dan `/artikel/` tidak dibuat.
-- **Judul** jadi judul di Google, dan **ringkasan** jadi deskripsinya. Tanpa ringkasan, dipakai awal tulisannya. Tanpa sampul, pratinjau tautannya memakai gambar beranda.
+- **Judul** jadi judul di Google, dan **ringkasan** jadi deskripsinya. Tanpa ringkasan, dipakai paragraf pertamanya. Tanpa sampul, pratinjau tautannya memakai gambar beranda.
+- Sampul yang juga gambar pembuka tampil besar di atas tulisan. Kalau letaknya di tengah, gambarnya tetap di tengah dan hanya dipakai di daftar dan pratinjau.
 - HTML mentah tampil sebagai tulisan, sama seperti di Shazydoc.
 - Untuk menautkan artikel lain, pakai alamat lengkapnya (`https://shaziadev.id/artikel/...`). Tautan antarcatatan Shazydoc menjadi teks biasa.
 - Di Mac, `npm run dev` dan `npm run build` jalan tanpa artikel, dengan peringatan. `npm run contoh` memakai artikel contoh dari `scripts/check/fake-shazydoc.mjs`.
@@ -60,6 +61,7 @@ Situs yang sedang tayang tidak diganti. Alasannya ada di log Dokploy:
 | `Shazydoc menjawab 401` | Token salah atau sudah diganti |
 | `Shazydoc menjawab 403` | Paket Shazydoc tidak lagi mencakup penerbitan |
 | `menjawab 429`, `menjawab 5…`, `tidak bisa dihubungi` | Shazydoc sedang terganggu, sudah dicoba tiga kali. Deploy ulang nanti |
+| `Gambar di artikel … tidak bisa dibaca` | Berkas gambarnya rusak. Ganti gambarnya di catatan, lalu terbitkan lagi |
 | `Jawaban Shazydoc tidak dikenal` | Bentuk API-nya berubah. Sesuaikan `src/lib/shazydoc.ts` |
 
 ## Tambah atau ubah produk

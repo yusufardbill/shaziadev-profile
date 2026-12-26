@@ -5,6 +5,10 @@ import { samples } from './fake-shazydoc.mjs';
 const SCREENS = [[1440, 900], [390, 844]];
 const url = (a) => `/artikel/${a.slug}/`;
 const [full, updated, bare] = samples;
+/** Ringkasan yang tampil: yang diisi otomatis oleh Shazydoc tidak ditampilkan. */
+const summary = (a) => (a === bare ? null : a.description);
+/** Artikel yang gambar pembukanya adalah sampulnya. */
+const opening = [full, updated];
 const DAYS = ['26 Desember 2026', '20 Desember 2026', '12 Desember 2026', '1 Desember 2026'];
 
 const rows = (page) =>
@@ -17,7 +21,7 @@ const rows = (page) =>
       images: e.querySelectorAll('img').length,
     })),
   );
-const want = samples.map((a, i) => ({ title: a.title, links: [url(a)], day: DAYS[i], summary: a.description || null, images: a.cover ? 1 : 0 }));
+const want = samples.map((a, i) => ({ title: a.title, links: [url(a)], day: DAYS[i], summary: summary(a), images: a.cover ? 1 : 0 }));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 check('articles', async () => {
@@ -49,6 +53,9 @@ check('articles', async () => {
         wa: [...document.querySelectorAll('a[href*="wa.me"][href*="text="]')].map((e) => new URL(e.href).searchParams.get('text')),
         lang: document.querySelectorAll('.lang').length,
         cover: document.querySelectorAll('img.cover').length,
+        coverAlt: document.querySelector('img.cover')?.alt ?? null,
+        twice: [...document.querySelectorAll('article img')].map((e) => e.src).filter((s, n, all) => all.indexOf(s) !== n),
+        coverSize: [document.querySelector('img.cover')].filter(Boolean).map((e) => [e.clientWidth > Number(e.getAttribute('width')), e.clientHeight > innerHeight * 0.81, Math.abs(e.clientWidth / e.clientHeight - e.getAttribute('width') / e.getAttribute('height')) > 0.02]).flat(),
         lead: document.querySelector('.top__lead')?.textContent.trim() ?? '',
       }));
       await page.$$eval('img', (els) => els.forEach((e) => (e.loading = 'eager')));
@@ -59,7 +66,9 @@ check('articles', async () => {
       if (a === updated) dates.push(['2026-12-22', '22 Desember 2026']);
       const words = a === updated ? '20 Desember 2026 Diperbarui 22 Desember 2026' : DAYS[i];
       for (const [k, v] of Object.entries({
-        title: `${a.title} | Shazia Dev`, h1: [a.title], dates, words, back: '/artikel/', wa: ['Halo Shazia Dev, mau minta pre-launch check.'], lang: 0, cover: a.cover ? 1 : 0, lead: a.description,
+        title: `${a.title} | Shazia Dev`, h1: [a.title], dates, words, back: '/artikel/', wa: ['Halo Shazia Dev, mau minta pre-launch check.'], lang: 0, cover: opening.includes(a) ? 1 : 0, twice: [], lead: summary(a) ?? '',
+        coverAlt: a === full ? 'Papan kode' : a === updated ? 'Layar HP' : null,
+        coverSize: opening.includes(a) ? [false, false, false] : [],
       })) if (!same(got[k], v)) say(`${a.slug}: ${k} = ${JSON.stringify(got[k])}`);
       if (page.requests.some((u) => /three|boards/i.test(u))) say(`${a.slug}: script papan 3D ikut dimuat`);
       if (page.errors.length) say(`${a.slug}: ${page.errors}`);
@@ -90,7 +99,7 @@ check('articles-menu', async () => {
 
 check('articles-layout', async () => {
   const bad = [];
-  for (const path of ['/artikel/', ...samples.map(url)])
+  for (const path of ['/', '/artikel/', ...samples.map(url)])
     for (const width of [320, 390, 768, 1440]) {
       const page = await openPage(path, { width, height: 800 });
       const got = await page.evaluate(() => {
@@ -99,6 +108,12 @@ check('articles-layout', async () => {
         return {
           scroll: document.documentElement.scrollWidth - innerWidth,
           wide: wide.slice(0, 3).map((e) => `${e.tagName}.${e.className}`),
+          // Tulisan yang keluar dari layar tidak terlihat dari ukuran kotaknya.
+          cut: [...document.querySelectorAll('body :is(a, p, li, h1, h2, h3, td, th, time, span)')].filter((e) => !e.closest(own) && !e.closest('.sr-only') && e.getClientRects().length).filter((e) => {
+            const range = document.createRange();
+            range.selectNodeContents(e);
+            return [...range.getClientRects()].some((r) => r.right > innerWidth + 1);
+          }).map((e) => `${e.tagName}.${e.className}`).slice(0, 3),
           boxes: [...document.querySelectorAll(own)].filter((e) => e.scrollWidth > e.clientWidth + 1 && !/auto|scroll/.test(getComputedStyle(e).overflowX)).map((e) => e.className),
           moving: ['.tw', '.astro-code'].filter((s) => [...document.querySelectorAll(s)].some((e) => e.scrollWidth > e.clientWidth + 1)),
           // Isi butir harus mengalir seperti kalimat, bukan jadi kolom-kolom.
@@ -109,6 +124,7 @@ check('articles-layout', async () => {
       const say = (m) => bad.push(`${path} ${width}: ${m}`);
       if (got.scroll > 0) say(`bisa digeser ${got.scroll}px`);
       if (got.wide.length) say(`terpotong di kanan: ${got.wide}`);
+      if (got.cut.length) say(`tulisan terpotong di: ${got.cut}`);
       if (got.boxes.length) say(`tidak bisa digeser sendiri: ${got.boxes}`);
       if (got.columns) say(`${got.columns} butir daftar pecah jadi kolom`);
       if (got.stretched.length) say(`gambar ditarik melebihi ukurannya: ${got.stretched}`);
@@ -128,7 +144,7 @@ check('articles-safe', async () => {
     return { text: p.innerText, tags: p.querySelectorAll('script, iframe, b, [onerror], a[href^="javascript"]').length };
   });
   if (got.tags) bad.push(`${got.tags} elemen mentah lolos`);
-  for (const t of ["<script>alert(‘kalimat’)</script>", "<script>alert('blok')</script>", 'onerror="alert(\'gambar\')"', 'tautan aneh']) if (!got.text.includes(t)) bad.push(`tidak tampil sebagai tulisan: ${t}`);
+  for (const t of ["<script>alert('kalimat')</script>", "<script>alert('blok')</script>", 'onerror="alert(\'gambar\')"', 'tautan aneh']) if (!got.text.includes(t)) bad.push(`tidak tampil sebagai tulisan: ${t}`);
   return bad;
 }, { needsDist: true });
 
