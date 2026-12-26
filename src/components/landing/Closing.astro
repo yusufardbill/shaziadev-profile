@@ -1,0 +1,13 @@
+---
+import { landing } from '../../data/landing.ts';
+import type { Lang } from '../../data/site.ts';
+
+interface Props { lang: Lang }
+const t = landing[Astro.props.lang];
+---
+<section class="ask">
+  <div class="container">
+    <h2>{t.closing.title}</h2>
+    <a class="btn" href={t.waCheck} target="_blank" rel="noopener">{t.hero.cta}</a>
+  </div>
+</section>

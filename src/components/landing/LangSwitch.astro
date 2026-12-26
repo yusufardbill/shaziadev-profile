@@ -1,0 +1,12 @@
+---
+import { landing } from '../../data/landing.ts';
+import type { Lang } from '../../data/site.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<div class="lang" role="group" aria-label={landing[lang].nav.language}>
+  <a href={landing.id.path} hreflang="id" lang="id" aria-label="Bahasa Indonesia" aria-current={lang === 'id' ? 'true' : undefined}>ID</a>
+  <span aria-hidden="true">/</span>
+  <a href={landing.en.path} hreflang="en" lang="en" aria-label="English" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+</div>

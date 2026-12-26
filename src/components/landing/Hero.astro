@@ -1,0 +1,42 @@
+---
+// Layar pertama. Gambar diam selalu ada; kanvas di atasnya diisi src/scripts/boards.ts kalau perangkatnya sanggup.
+import SiteNav from './SiteNav.astro';
+import { landing } from '../../data/landing.ts';
+import type { Lang } from '../../data/site.ts';
+import bad from '../../assets/landing/bad.webp';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = landing[lang];
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/landing/*/*.webp', { eager: true });
+const image = (name: string) => images[`../../assets/landing/${lang}/${name}.webp`].default;
+const wide = image('still');
+const tall = image('still-tall');
+const textures = { ui: image('ui').src, code: image('code').src, db: image('db').src, bad: bad.src };
+---
+<header class="hero">
+  <div class="container">
+    <SiteNav lang={lang} />
+    <div class="hero__say">
+      <h1><span>{t.hero.title[0]}</span> <span>{t.hero.title[1]}</span></h1>
+      <div class="hero__row">
+        <p class="lede">{t.hero.line}</p>
+        <a class="btn" href={t.waCheck} target="_blank" rel="noopener">{t.hero.cta}</a>
+        <a class="quiet" href="#laporan">{t.hero.sample}</a>
+      </div>
+    </div>
+  </div>
+  <div class="stage">
+    <picture>
+      <source media="(max-width: 60rem)" srcset={tall.src} width={tall.width} height={tall.height} />
+      <img class="boards" src={wide.src} width={wide.width} height={wide.height} fetchpriority="high" alt={t.hero.imageAlt} />
+    </picture>
+    <canvas
+      class="boards boards-live"
+      data-textures={JSON.stringify(textures)}
+      data-labels={JSON.stringify(t.layers.items.map((l) => l.name))}
+      aria-hidden="true"
+    ></canvas>
+  </div>
+</header>

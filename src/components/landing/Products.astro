@@ -1,0 +1,29 @@
+---
+// Semua produk dari src/data/site.ts. Halaman produk baru ada versi Indonesianya,
+// jadi versi Inggris langsung menuju aplikasinya.
+import { landing } from '../../data/landing.ts';
+import { products, productUrl, type Lang } from '../../data/site.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const external = { target: '_blank', rel: 'noopener' };
+---
+<section class="made" id="produk">
+  <div class="container">
+    <h2>{landing[lang].products.title}</h2>
+    <div class="products">
+      {products.map((p) => {
+        const t = p.landing.text[lang];
+        const detail = lang === 'id' ? { href: productUrl(p) } : { href: p.primary.href, ...external };
+        return (
+          <article>
+            <a {...detail} tabindex="-1"><img src={p.landing.shot} width="780" height="1688" loading="lazy" alt={t.alt} /></a>
+            <h3><a {...detail}>{p.name}</a></h3>
+            <p>{t.line}</p>
+            <a href={p.primary.href} {...external}>{t.open}</a>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

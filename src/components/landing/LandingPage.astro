@@ -1,0 +1,30 @@
+---
+// Beranda, dipakai oleh / dan /en/. Teksnya di src/data/landing.ts.
+import Landing from '../../layouts/Landing.astro';
+import Hero from './Hero.astro';
+import Why from './Why.astro';
+import Layers from './Layers.astro';
+import Depth from './Depth.astro';
+import Report from './Report.astro';
+import Services from './Services.astro';
+import Products from './Products.astro';
+import Closing from './Closing.astro';
+import SiteFooter from './SiteFooter.astro';
+import type { Lang } from '../../data/site.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Landing lang={lang}>
+  <Hero lang={lang} />
+  <main>
+    <Why lang={lang} />
+    <Layers lang={lang} />
+    <Depth lang={lang} />
+    <Report lang={lang} />
+    <Services lang={lang} />
+    <Products lang={lang} />
+    <Closing lang={lang} />
+  </main>
+  <SiteFooter lang={lang} />
+</Landing>

@@ -1,0 +1,20 @@
+---
+import { landing } from '../../data/landing.ts';
+import type { Lang } from '../../data/site.ts';
+
+interface Props { lang: Lang }
+const { layers } = landing[Astro.props.lang];
+---
+<section class="what">
+  <div class="container">
+    <h2>{layers.title}</h2>
+    <div class="layers">
+      {layers.items.map((l) => (
+        <div class={`layer layer--${l.key}`}>
+          <h3>{l.name}</h3>
+          <ul>{l.points.map((p) => <li>{p}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

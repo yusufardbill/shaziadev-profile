@@ -1,0 +1,36 @@
+---
+// Laporan contoh. Isi dan data diagramnya di src/data/report/<bahasa>.md.
+import FlowDiagram from './FlowDiagram.astro';
+import { landing } from '../../data/landing.ts';
+import { renderReport, type ReportMeta } from '../../lib/report.ts';
+import type { Lang } from '../../data/site.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { report } = landing[lang];
+
+const files = import.meta.glob<{ frontmatter: ReportMeta; compiledContent: () => Promise<string> }>('../../data/report/*.md', { eager: true });
+const file = files[`../../data/report/${lang}.md`];
+const meta = file.frontmatter;
+const { before, after } = renderReport(await file.compiledContent(), meta);
+---
+<section class="report" id="laporan">
+  <div class="container">
+    <div class="report__head">
+      <h2>{report.title}</h2>
+      <p>{report.note}</p>
+    </div>
+    <figure class="sheet">
+      <figcaption>{meta.file}</figcaption>
+      <article class="doc">
+        <Fragment set:html={before} />
+        <div class="flowbox">
+          <FlowDiagram flow={meta.flow} shape="wide" />
+          <FlowDiagram flow={meta.flow} shape="tall" />
+          <button class="replay" type="button" hidden>{report.replay}</button>
+        </div>
+        <Fragment set:html={after} />
+      </article>
+    </figure>
+  </div>
+</section>

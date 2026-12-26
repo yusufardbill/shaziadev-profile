@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import Head from '../components/Head.astro';
 
 interface Props {
   title: string;
@@ -8,38 +9,12 @@ interface Props {
   splash?: boolean;
 }
 const { title, description, splash = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.png', Astro.site);
-
-// Umami. Kosong = tidak ada tracking (mis. saat dev lokal).
-const umamiSrc = import.meta.env.PUBLIC_UMAMI_SRC;
-const umamiId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
 ---
 <!doctype html>
 <html lang="id">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#faf9f6" />
+    <Head title={title} description={description} themeColor="#faf9f6" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="id_ID" />
-    <meta property="og:site_name" content="Shazia Dev" />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Shazia Dev: kami meluncurkan produk AI untuk kerjaan meja yang berulang." />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content={ogImage} />
     <!-- Ditandai sebelum render supaya tidak ada kedipan: .js = animasi boleh jalan, .splash = tampilkan pembuka. -->
     <script is:inline define:vars={{ splash }}>
       var d = document.documentElement;
@@ -62,11 +37,6 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
         } catch (e) {}
       }
     </script>
-    {umamiSrc && umamiId && (
-      <script is:inline defer src={umamiSrc} data-website-id={umamiId} data-domains="shaziadev.id,www.shaziadev.id"></script>
-    )}
-    <!-- Medama (self-hosted, tanpa cookie). Hanya di build produksi. -->
-    {import.meta.env.PROD && <script is:inline defer src="https://analytics.shaziadev.id/script.js"></script>}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />

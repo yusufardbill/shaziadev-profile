@@ -1,0 +1,37 @@
+---
+// Layout beranda. Halaman produk memakai Base.astro; gaya keduanya sengaja tidak dicampur.
+import '@fontsource-variable/rethink-sans/index.css';
+import '@fontsource/spline-sans-mono/500.css';
+import '../styles/landing/tokens.css';
+import '../styles/landing/base.css';
+import '../styles/landing/page.css';
+import Head from '../components/Head.astro';
+import { landing } from '../data/landing.ts';
+import type { Lang } from '../data/site.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = landing[lang];
+const url = (path: string) => new URL(path, Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Shazia Dev',
+  url: 'https://shaziadev.id',
+  logo: 'https://shaziadev.id/apple-touch-icon.png',
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <Head title={t.title} description={t.description} themeColor="#10442f" ogImage={t.ogImage} ogAlt={t.ogAlt} ogLocale={t.ogLocale} />
+    <link rel="alternate" hreflang="id" href={url(landing.id.path)} />
+    <link rel="alternate" hreflang="en" href={url(landing.en.path)} />
+    <link rel="alternate" hreflang="x-default" href={url(landing.id.path)} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

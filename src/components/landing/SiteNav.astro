@@ -1,0 +1,24 @@
+---
+import logoMark from '../../assets/logo-mark.svg?raw';
+import LangSwitch from './LangSwitch.astro';
+import { landing } from '../../data/landing.ts';
+import type { Lang } from '../../data/site.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { nav, path } = landing[lang];
+---
+<div class="nav">
+  <a class="wordmark" href={path} aria-label={nav.home}><Fragment set:html={logoMark} />shaziadev</a>
+  <div class="nav__links">
+    <nav aria-label={nav.label}>
+      <ul>
+        <li><a href="#check">{nav.check}</a></li>
+        <li class="wide-only"><a href="#laporan">{nav.report}</a></li>
+        <li><a href="#paket">{nav.services}</a></li>
+        <li><a href="#produk">{nav.products}</a></li>
+      </ul>
+    </nav>
+    <LangSwitch lang={lang} />
+  </div>
+</div>
