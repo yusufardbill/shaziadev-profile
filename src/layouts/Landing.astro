@@ -7,28 +7,51 @@ import '../styles/landing/base.css';
 import '../styles/landing/page.css';
 import '../styles/landing/article.css';
 import Head from '../components/Head.astro';
+import type { Article } from '../data/articles.ts';
 import { landing } from '../data/landing.ts';
 import type { Lang } from '../data/site.ts';
+import { jsonForScript } from '../lib/xml.ts';
 
-export interface PageMeta { title: string; description: string }
+export interface PageMeta { title: string; description: string; article?: Article }
 
 interface Props { lang: Lang; /** Halaman artikel. Tanpa ini, halamannya beranda. */ page?: PageMeta }
 const { lang, page } = Astro.props;
 const t = landing[lang];
 const url = (path: string) => new URL(path, Astro.site).href;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
+const article = page?.article;
+const ogImage = article?.ogImage ?? t.ogImage;
+const ogAlt = article?.ogImage ? article.title : t.ogAlt;
+
+const organization = {
   '@type': 'Organization',
   name: 'Shazia Dev',
   url: 'https://shaziadev.id',
   logo: 'https://shaziadev.id/apple-touch-icon.png',
 };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  ...(article
+    ? {
+        '@type': 'Article',
+        headline: article.title,
+        description: article.metaDescription,
+        image: url(ogImage),
+        datePublished: article.date,
+        dateModified: article.updated?.date ?? article.date,
+        mainEntityOfPage: url(article.url),
+        inLanguage: lang,
+        author: organization,
+        publisher: organization,
+      }
+    : organization),
+};
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
-    <Head title={page?.title ?? t.title} description={page?.description ?? t.description} themeColor="#10442f" ogImage={t.ogImage} ogAlt={t.ogAlt} ogLocale={t.ogLocale} />
+    <Head title={page?.title ?? t.title} description={page?.description ?? t.description} themeColor="#10442f" ogImage={ogImage} ogAlt={ogAlt} ogLocale={t.ogLocale} article={article} />
+    {page && <link rel="alternate" type="application/rss+xml" title="Artikel Shazia Dev" href="/artikel/rss.xml" />}
     {!page && (
       <>
         <link rel="alternate" hreflang="id" href={url(landing.id.path)} />
@@ -46,7 +69,7 @@ const jsonLd = {
         </script>
       </>
     )}
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={jsonForScript(jsonLd)} />
   </head>
   <body>
     <slot />

@@ -7,7 +7,7 @@ const executablePath = candidates.find((p) => p && existsSync(p));
 
 export const LANGS = [['id', '/'], ['en', '/en/']];
 export const checks = new Map();
-/** fn mengembalikan daftar kegagalan. needsDist: cek membaca dist/, jadi dilewati saat memeriksa situs yang sudah tayang. */
+/** fn mengembalikan daftar kegagalan. needsDist: cek memakai dist/ atau artikel contoh, jadi dilewati saat memeriksa situs yang sudah tayang. */
 export const check = (name, fn, { needsDist = false } = {}) => checks.set(name, { fn, needsDist });
 
 export const state = { base: '', live: false };

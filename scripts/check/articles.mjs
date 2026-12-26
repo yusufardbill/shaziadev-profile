@@ -66,7 +66,7 @@ check('articles', async () => {
     }
   }
   return bad;
-});
+}, { needsDist: true });
 
 check('articles-menu', async () => {
   const bad = [];
@@ -86,7 +86,7 @@ check('articles-menu', async () => {
   const home = await openPage('/');
   for (const l of links.filter((l) => l.includes('#'))) if (!(await home.$(l.slice(1)))) bad.push(`${l} tidak ada di beranda`);
   return bad;
-});
+}, { needsDist: true });
 
 check('articles-layout', async () => {
   const bad = [];
@@ -116,7 +116,7 @@ check('articles-layout', async () => {
       await page.close();
     }
   return bad;
-});
+}, { needsDist: true });
 
 check('articles-safe', async () => {
   const bad = [];
@@ -130,7 +130,7 @@ check('articles-safe', async () => {
   if (got.tags) bad.push(`${got.tags} elemen mentah lolos`);
   for (const t of ["<script>alert(‘kalimat’)</script>", "<script>alert('blok')</script>", 'onerror="alert(\'gambar\')"', 'tautan aneh']) if (!got.text.includes(t)) bad.push(`tidak tampil sebagai tulisan: ${t}`);
   return bad;
-});
+}, { needsDist: true });
 
 const drawn = (page) =>
   page.$$eval('.prose pre.mermaid', (els) =>
@@ -191,4 +191,4 @@ check('diagrams', async () => {
   if (c.svg || !c.visible || !c.text.startsWith('flowchart LR')) bad.push(`Mermaid diblokir: ${JSON.stringify(c)}`);
   if (cut.errors.length) bad.push(`Mermaid diblokir: ${cut.errors}`);
   return bad;
-});
+}, { needsDist: true });

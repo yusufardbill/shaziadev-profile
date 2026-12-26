@@ -6,7 +6,7 @@ export const getStaticPaths = () => articles.map((article) => ({ params: { slug:
 
 interface Props { article: Article }
 const { article: a } = Astro.props;
-const page = { title: `${a.title} | Shazia Dev`, description: a.metaDescription };
+const page = { title: `${a.title} | Shazia Dev`, description: a.metaDescription, article: a };
 ---
 <Reading page={page}>
   <div class="read" slot="top">

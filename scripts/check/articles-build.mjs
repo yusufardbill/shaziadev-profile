@@ -53,7 +53,8 @@ check('articles-build', async () => {
   const none = ({ status, output, outDir, say }) => {
     if (status !== 0) return say(output.slice(-500));
     if (existsSync(join(outDir, 'artikel'))) say('folder artikel ada');
-    for (const f of files(outDir)) if (f.endsWith('.html') && readFileSync(f, 'utf8').includes('/artikel')) say(`${f} menautkan ke /artikel`);
+    for (const f of files(outDir)) if (/\.(html|xml|txt)$/.test(f) && readFileSync(f, 'utf8').includes('/artikel')) say(`${f} menyebut /artikel`);
+    if (!existsSync(join(outDir, 'sitemap.xml'))) say('sitemap tidak dibuat');
   };
   await run('nol artikel', { fake: { articles: [] } }, none);
   await run('token kosong', { env: { SHAZYDOC_TOKEN: '' } }, (r) => {

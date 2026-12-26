@@ -45,7 +45,7 @@ let failed = 0;
 try {
   for (const [name, { fn, needsDist }] of checks) {
     if (args.length && !args.includes(name)) continue;
-    if (needsDist && state.live) { console.log(`lewat ${name} (membaca dist/)`); continue; }
+    if (needsDist && state.live) { console.log(`lewat ${name} (hanya untuk build lokal)`); continue; }
     let problems;
     try { problems = await fn(); } catch (e) { problems = [`berhenti: ${e.message}`]; }
     await closePages();
