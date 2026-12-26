@@ -75,6 +75,8 @@ Judul "Artikel". Terbaru di atas. Tiap baris berisi judul, ringkasan kalau ada, 
 | HTML mentah | Tampil sebagai teks, tidak dijalankan |
 | Tautan `javascript:` dan sejenisnya | Tampil sebagai teks biasa |
 
+Diagram harus dicek juga dengan "kurangi gerak" menyala: aturan `transition-duration` di `base.css` membuat Mermaid salah mengukur kotak (ditemukan saat membuat mockup). Gantinya `transition: none`.
+
 HTML mentah perlu penanganan khusus: uji coba 26 Desember 2026 menunjukkan perender Markdown bawaan Astro meloloskannya apa adanya.
 
 ### Beranda Indonesia
