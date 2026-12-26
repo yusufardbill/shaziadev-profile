@@ -1,0 +1,29 @@
+---
+import Reading from '../../layouts/Reading.astro';
+import { articles, type Article } from '../../data/articles.ts';
+
+export const getStaticPaths = () => articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+
+interface Props { article: Article }
+const { article: a } = Astro.props;
+const page = { title: `${a.title} | Shazia Dev`, description: a.metaDescription };
+---
+<Reading page={page}>
+  <div class="read" slot="top">
+    <p class="top__date">
+      <time datetime={a.date}>{a.day}</time>{' '}
+      {a.updated && <span>Diperbarui <time datetime={a.updated.date}>{a.updated.day}</time></span>}
+    </p>
+    <div data-tulisan>
+      <h1>{a.title}</h1>
+      {a.summary && <p class="top__lead">{a.summary}</p>}
+    </div>
+  </div>
+  <article class="container">
+    <div class="read">
+      {a.cover && <img class="cover" src={a.cover.src} width={a.cover.width} height={a.cover.height} alt="" />}
+      <div class="prose" data-tulisan set:html={a.html} />
+      <p class="back"><a href="/artikel/">Semua artikel</a></p>
+    </div>
+  </article>
+</Reading>

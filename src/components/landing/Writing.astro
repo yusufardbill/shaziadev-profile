@@ -1,0 +1,13 @@
+---
+// Tiga artikel terbaru di beranda Indonesia.
+import ArticleRows from './ArticleRows.astro';
+---
+<section class="writing" id="artikel">
+  <div class="container">
+    <div class="writing__head">
+      <h2>Tulisan terbaru</h2>
+      <a class="quiet" href="/artikel/">Semua artikel</a>
+    </div>
+    <ArticleRows limit={3} />
+  </div>
+</section>

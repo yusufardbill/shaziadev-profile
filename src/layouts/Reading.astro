@@ -1,0 +1,23 @@
+---
+// Kerangka /artikel/ dan halaman baca: header hijau berisi menu dan judul, isi, ajakan, footer.
+import Landing, { type PageMeta } from './Landing.astro';
+import SiteNav from '../components/landing/SiteNav.astro';
+import Closing from '../components/landing/Closing.astro';
+import SiteFooter from '../components/landing/SiteFooter.astro';
+
+interface Props { page: PageMeta }
+const { page } = Astro.props;
+---
+<Landing lang="id" page={page}>
+  <header class="top">
+    <div class="container">
+      <SiteNav lang="id" reading />
+      <slot name="top" />
+    </div>
+  </header>
+  <main>
+    <slot />
+    <Closing lang="id" />
+  </main>
+  <SiteFooter lang="id" reading />
+</Landing>

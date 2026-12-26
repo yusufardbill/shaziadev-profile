@@ -1,0 +1,19 @@
+---
+// /artikel/. Alamatnya dinamis supaya halaman ini tidak dibuat saat belum ada artikel.
+import Reading from '../layouts/Reading.astro';
+import ArticleRows from '../components/landing/ArticleRows.astro';
+import { articles } from '../data/articles.ts';
+
+export const getStaticPaths = () => (articles.length ? [{ params: { daftar: 'artikel' } }] : []);
+
+const page = {
+  title: 'Artikel | Shazia Dev',
+  description: 'Tulisan Shazia Dev tentang memeriksa aplikasi sebelum release: tampilan, kode, database, dan server.',
+};
+---
+<Reading page={page}>
+  <h1 slot="top">Artikel</h1>
+  <section class="writing writing--page">
+    <div class="container"><ArticleRows heading="h2" /></div>
+  </section>
+</Reading>

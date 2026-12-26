@@ -8,8 +8,10 @@ import Depth from './Depth.astro';
 import Report from './Report.astro';
 import Services from './Services.astro';
 import Products from './Products.astro';
+import Writing from './Writing.astro';
 import Closing from './Closing.astro';
 import SiteFooter from './SiteFooter.astro';
+import { articles } from '../../data/articles.ts';
 import type { Lang } from '../../data/site.ts';
 
 interface Props { lang: Lang }
@@ -24,6 +26,7 @@ const { lang } = Astro.props;
     <Report lang={lang} />
     <Services lang={lang} />
     <Products lang={lang} />
+    {lang === 'id' && articles.length > 0 && <Writing />}
     <Closing lang={lang} />
   </main>
   <SiteFooter lang={lang} />
