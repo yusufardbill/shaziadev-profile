@@ -12,7 +12,5 @@ python3 -m http.server 4610 --bind 127.0.0.1         # http://localhost:4610
 
 - Ubah `page.tpl.html`, bukan `index.html`.
 - `t-*.html` adalah gambar di permukaan papan. `node cap.mjs file://$PWD/t-ui.html t-ui.png 1000 900 2` memotretnya, lalu `x-*.webp` adalah versi kecilnya untuk web.
-- Gambar diam dari Blender 5.3:
-  `blender -b --python-exit-code 1 --python boards.py -- $PWD/b1.png 3000 1334 128 wide 3.7 52 13` (laptop) dan
-  `blender -b --python-exit-code 1 --python boards.py -- $PWD/b2.png 1400 1640 128 tall 5.0 -30 36` (HP), lalu ubah ke `boards.webp` dan `boards-m.webp`.
+- `node images.mjs` membuat ulang semua gambar papan yang dipakai situs (`src/assets/landing/`) untuk dua bahasa. Butuh Google Chrome dan Blender 5.3, dan makan waktu sekitar 5 menit. Teks Indonesia ada di `t-*.html`, Inggris di `en/t-*.html`.
 - Pemeriksaan, dengan server menyala: `node hit.mjs` (papan menyentuh teks atau tidak) dan `node fall.mjs` (gerak dikurangi, tanpa JavaScript, tanpa WebGL).

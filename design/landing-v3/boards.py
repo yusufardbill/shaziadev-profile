@@ -1,5 +1,6 @@
 import os, sys; S=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,S)
 from lib import *
+NAMES={'id':['Tampilan','Kode','Database','Server'],'en':['Interface','Code','Database','Server']}[os.environ.get('BOARD_LANG','id')]; TEX=os.environ.get('BOARD_TEX',S)  # diatur images.mjs
 import bmesh
 a=sys.argv[sys.argv.index('--')+1:]; out,w,h,sm=a[0],int(a[1]),int(a[2]),int(a[3]); mode=a[4] if len(a)>4 else 'wide'
 reset(); setup(out,w,h,sm); s=bpy.context.scene; s.render.film_transparent=True; s.render.image_settings.color_mode='RGBA'; s.view_settings.view_transform='Standard'
@@ -26,7 +27,7 @@ G=float(a[5]) if len(a)>5 else 3.1
 edge=mat('edge','#f7fbf8',.5);green=mat('green','#7fe3ac',.5);dark=mat('dark','#8db3a0',.45);bay=mat('bay','#cfe5d9',.4);slot=mat('slot','#abccba',.45);line=mat('line','#cfe5d9',.5);vent=mat('vent','#1c4d38',.5);red=mat('red','#e8431f',.45);yel=mat('yel','#f6cf3c',.5)
 ys=[0,G,2*G,3*G]
 for i,(y,t,m) in enumerate([(ys[0],'t-ui.png',edge),(ys[1],'t-code.png',green),(ys[2],'t-db.png',edge)]):
-    box(W,T,H,(0,y,H/2),m); face(S+'/'+t,y-T/2-.004,'f%d'%i)
+    box(W,T,H,(0,y,H/2),m); face(TEX+'/'+t,y-T/2-.004,'f%d'%i)
 # server: a real chassis
 y=ys[3]; D=.62; box(W,D,H,(0,y+D/2-T/2,H/2),dark,.05)
 f=y-T/2
@@ -46,7 +47,7 @@ for x,z in [((W/2-.09) if mode=='tall' else (-W/2+.09),H-.09),(W/2-.09,.09),(-W/
         bpy.ops.mesh.primitive_cylinder_add(radius=.018,depth=y1-y0,location=(x,(y0+y1)/2,z),rotation=(math.pi/2,0,0),vertices=16);bpy.context.object.data.materials.append(line)
 # names flat on the floor
 fnt=bpy.data.fonts.load(S+'/rethink800.ttf')
-for n,y in zip(['Tampilan','Kode','Database','Server'],ys):
+for n,y in zip(NAMES,ys):
     c=bpy.data.curves.new(n,'FONT');c.body=n;c.font=fnt;c.size=.6 if mode=='tall' else .74;c.space_character=.97;o=bpy.data.objects.new(n,c);link(o);o.location=(-W/2+.3 if mode=='tall' else W/2-.45,y-T/2-.86,.004);c.align_x='LEFT' if mode=='tall' else 'RIGHT';c.materials.append(edge)
 bpy.ops.mesh.primitive_plane_add(size=120);g=bpy.context.object;g.is_shadow_catcher=True;g.data.materials.append(mat('floor',a[9] if len(a)>9 else '#10442f',.9))
 sun=bpy.data.lights.new('sun','SUN');sun.energy=2.5;sun.angle=.12;so=bpy.data.objects.new('sun',sun);link(so);so.rotation_euler=(math.radians(50),math.radians(-14 if mode=='tall' else 14),math.radians(-28 if mode=='tall' else 24))
