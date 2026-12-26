@@ -6,7 +6,7 @@
 <style>
   :root {
     --primary: #166534; --surface: #faf9f6; --surface-low: #f2f0ea; --white: #ffffff;
-    --ink: #1c1917; --muted: #57534e; --outline: #e5e5e0; --teal: #00685f; --navy: #1e3a8a; --chip: #e5e5e0;
+    --ink: #1c1917; --muted: #57534e; --outline: #e5e5e0; --shazydoc: #b0452b; --toolbox: #92400e; --latihskd: #2e4057; --chip: #e5e5e0;
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
@@ -23,8 +23,7 @@
   .name { font-size: 28px; font-weight: 700; }
   .for { font-size: 18px; font-weight: 600; margin-top: 6px; }
   .badge { padding: 6px 14px; border-radius: 999px; font-size: 16px; font-weight: 700; }
-  .live { background: var(--teal); color: var(--white); }
-  .soon { background: #dbeafe; color: var(--navy); }
+  .live { color: var(--white); }
 </style>
 </head>
 <body>
@@ -36,12 +35,16 @@
     </div>
     <div class="cards">
       <div class="card">
-        <div class="head"><p class="name">CekServis</p><span class="badge live">Live</span></div>
-        <p class="for" style="color: var(--teal)">Untuk konter HP, laptop &amp; servis elektronik</p>
+        <div class="head"><p class="name">Shazydoc</p><span class="badge live" style="background: var(--shazydoc)">Live</span></div>
+        <p class="for" style="color: var(--shazydoc)">Untuk developer, penulis &amp; tim produk</p>
       </div>
       <div class="card">
-        <div class="head"><p class="name">Cek KBLI</p><span class="badge soon">Segera hadir</span></div>
-        <p class="for" style="color: var(--navy)">Untuk notaris &amp; biro jasa pendirian PT</p>
+        <div class="head"><p class="name">Toolbox</p><span class="badge live" style="background: var(--toolbox)">Live</span></div>
+        <p class="for" style="color: var(--toolbox)">Untuk UMKM, affiliate &amp; kreator konten</p>
+      </div>
+      <div class="card">
+        <div class="head"><p class="name">LatihSKD</p><span class="badge live" style="background: var(--latihskd)">Live</span></div>
+        <p class="for" style="color: var(--latihskd)">Untuk pelamar CPNS</p>
       </div>
     </div>
   </div>

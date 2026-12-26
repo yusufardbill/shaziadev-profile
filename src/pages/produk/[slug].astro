@@ -8,7 +8,6 @@ import ProductIcon from '../../components/ProductIcon.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import IdeaCard from '../../components/IdeaCard.astro';
-import KbliPreview from '../../components/KbliPreview.astro';
 import { products, categories, rupiah, themeStyle, WA_PLAIN, type Product } from '../../data/site';
 
 export function getStaticPaths() {
@@ -70,9 +69,7 @@ const jsonLd = {
           </div>
         </div>
         <div class="phero__visual intro" style={`--i:2;view-transition-name:vt-shot-${p.slug}`}>
-          {p.preview.type === 'screens'
-            ? <div class="phone phone--lg"><img src={p.preview.hero.src} alt={p.preview.hero.alt} width="780" height="1688" fetchpriority="high" /></div>
-            : <KbliPreview variant="hero" />}
+          <div class="phone phone--lg"><img src={p.preview.src} alt={p.preview.alt} width="780" height="1688" fetchpriority="high" /></div>
         </div>
       </div>
     </section>
@@ -107,15 +104,11 @@ const jsonLd = {
         </div>
         <div class="steps" data-steps>
           <div class="steps__stage" data-stage data-active="1" aria-hidden="true">
-            {p.preview.type === 'screens'
-              ? (
-                <div class="phone phone--md">
-                  {p.steps.items.map((s, i) => s.screen && (
-                    <img class="steps__screen" data-screen={i + 1} src={s.screen.src} alt="" width="780" height="1688" loading="lazy" />
-                  ))}
-                </div>
-              )
-              : <KbliPreview variant="flow" />}
+            <div class="phone phone--md">
+              {p.steps.items.map((s, i) => s.screen && (
+                <img class="steps__screen" data-screen={i + 1} src={s.screen.src} alt="" width="780" height="1688" loading="lazy" />
+              ))}
+            </div>
           </div>
           <ol class="steps__list">
             {p.steps.items.map((s, i) => (

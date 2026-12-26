@@ -277,25 +277,6 @@ h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.25px; font-weight: 7
 .idea__icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--r-sm); background: var(--surface-low); border: 1px solid var(--outline); color: var(--on-surface-variant); }
 .idea__text { display: flex; flex-direction: column; gap: var(--s-xs); }
 
-/* Pratinjau Cek KBLI */
-.kbli-ink { color: var(--accent); }
-.kbli-soft { background: var(--accent-container); color: var(--on-accent-container); }
-.kbli-card { height: 100%; padding: var(--s-md); display: flex; flex-direction: column; justify-content: space-between; }
-.kbli-card__row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-sm); padding: var(--s-sm); border-radius: var(--r-sm); background: var(--surface-lowest); border: 1px solid var(--outline); }
-.kbli-frame { padding: var(--s-lg); border-radius: var(--r-xl); background: var(--surface-low); border: 1px solid var(--outline); }
-.kbli-win { border-radius: var(--r-lg); background: var(--surface-lowest); border: 1px solid var(--outline); overflow: hidden; box-shadow: var(--shadow-sm); }
-.kbli-win__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-sm); padding: var(--s-sm) var(--s-md); background: var(--accent); color: var(--on-accent); }
-[data-theme="dark"] .kbli-win__bar { background: var(--accent-container); color: var(--on-accent-container); border-bottom: 1px solid var(--outline); }
-.kbli-win__body { display: flex; flex-direction: column; gap: var(--s-md); padding: var(--s-md); }
-.kbli-input { padding: var(--s-sm); border-radius: var(--r-sm); background: var(--surface-low); border: 1px solid var(--outline); display: flex; flex-direction: column; gap: var(--s-xs); }
-.kbli-result { padding: var(--s-md); border-radius: var(--r-sm); border: 1px solid var(--outline); display: flex; flex-direction: column; gap: var(--s-sm); }
-.kbli-result__head, .kbli-result__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s-sm); flex-wrap: wrap; }
-.kbli-result__foot { padding-top: var(--s-xs); border-top: 1px solid var(--outline); }
-.kbli-flow { display: flex; flex-direction: column; gap: var(--s-md); padding: var(--s-md); border-radius: var(--r-lg); background: var(--surface-lowest); border: 1px solid var(--outline); }
-.kbli-flow__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-sm); }
-.kbli-flow__row { display: flex; flex-direction: column; gap: var(--s-xs); padding: var(--s-sm); border-radius: var(--r-sm); border: 1px solid var(--outline); transition: border-color 300ms var(--ease), box-shadow 300ms var(--ease), opacity 300ms var(--ease); }
-.kbli-flow__row--input { background: var(--surface-low); border-color: transparent; }
-.kbli-flow__row--split { flex-direction: row; align-items: center; justify-content: space-between; }
 
 /* ---------- Rilis terbaru ---------- */
 .releases { display: flex; flex-direction: column; gap: var(--s-md); }
@@ -370,11 +351,6 @@ h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.25px; font-weight: 7
   .steps__stage[data-active="1"] [data-screen="1"],
   .steps__stage[data-active="2"] [data-screen="2"],
   .steps__stage[data-active="3"] [data-screen="3"] { opacity: 1; transform: none; }
-  /* Pratinjau KBLI: baris sesuai langkah aktif diberi sorotan. */
-  .steps__stage .kbli-flow__row { opacity: 0.55; }
-  .steps__stage[data-active="1"] [data-row="1"],
-  .steps__stage[data-active="2"] [data-row="2"],
-  .steps__stage[data-active="3"] [data-row="3"] { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-container); }
 }
 
 /* Harga */

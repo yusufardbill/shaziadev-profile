@@ -2,7 +2,6 @@
 // Kartu produk standar. Seluruh kartu bisa diklik ke halaman detail; tombol CTA tetap terpisah.
 import ProductIcon from './ProductIcon.astro';
 import StatusBadge from './StatusBadge.astro';
-import KbliPreview from './KbliPreview.astro';
 import { categories, productUrl, themeStyle, type Product } from '../data/site';
 
 interface Props { product: Product; cta?: 'primary' | 'detail'; preview?: boolean; vt?: boolean; from?: string }
@@ -37,9 +36,7 @@ const ctaLabel = cta === 'primary' ? (p.status === 'segera' ? 'Kabari saya' : p.
     </div>
     {preview && (
       <div class="pcard__preview" style={vt ? `view-transition-name:vt-shot-${p.slug}` : undefined}>
-        {p.preview.type === 'screens'
-          ? <img src={p.preview.hero.src} alt="" width="780" height="1688" loading="lazy" />
-          : <KbliPreview variant="card" />}
+        <img src={p.preview.src} alt="" width="780" height="1688" loading="lazy" />
       </div>
     )}
   </div>
