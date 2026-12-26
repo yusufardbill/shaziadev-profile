@@ -4,3 +4,6 @@ dist/
 .DS_Store
 .hallmark/
 .env
+
+# Mockup artikel dan tulisan contohnya, hanya di komputer pemilik.
+design/artikel/

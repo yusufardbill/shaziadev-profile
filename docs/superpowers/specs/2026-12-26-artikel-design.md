@@ -1,7 +1,7 @@
 # Rancangan artikel shaziadev.id dari Shazydoc
 
 Tanggal: 26 Desember 2026. Status: disetujui pemilik, 26 Desember 2026, setelah melihat mockup.
-Acuan tampilan: `design/artikel/`.
+Acuan tampilan: `design/artikel/`, hanya di komputer pemilik (diabaikan git).
 Pasangannya di sisi Shazydoc sudah jadi dan tayang: `shazydoc/docs/superpowers/specs/2026-12-26-publish-to-site-design.md`.
 
 Tanda **(usul)** berarti keputusan perancang yang belum dibahas langsung dengan pemilik.

@@ -131,5 +131,5 @@ Hanya di halaman produk. Mengikuti pengaturan perangkat pengunjung, dan tombol m
 ## Desain
 
 - **Beranda:** acuannya `design/landing-v3/` dan `docs/superpowers/specs/2026-12-26-landing-v3-design.md`. Font Rethink Sans dan Spline Sans Mono dari situs sendiri, hijau logo `#10442f`. Gayanya di `src/styles/landing/`, hanya dimuat oleh `src/layouts/Landing.astro`.
-- **Artikel:** acuannya `design/artikel/`. Gayanya sama dengan beranda, di `src/styles/landing/article.css`.
+- **Artikel:** acuannya mockup di `design/artikel/`, hanya di komputer pemilik (diabaikan git). Gayanya sama dengan beranda, di `src/styles/landing/article.css`.
 - **Halaman produk:** acuannya dari Google Stitch, `design/design-v2.html` (terang) dan `design/dark-design-v3.html` (gelap). Font Plus Jakarta Sans, hijau `#166534`. Tiap produk punya warnanya sendiri (`theme` di `site.ts`). Gayanya di `src/styles/site.css`.
