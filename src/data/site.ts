@@ -18,6 +18,8 @@ export const categories = {
 } as const;
 export type CategoryId = keyof typeof categories;
 
+export type Lang = 'id' | 'en';
+
 export type Status = 'live' | 'segera';
 export const statusLabel: Record<Status, string> = { live: 'Live', segera: 'Segera hadir' };
 
@@ -59,6 +61,8 @@ export interface Product {
   faq: { q: string; a: string }[];
   closing: { title: string; body: string };
   release: { date: string; title: string };
+  /** Bagian "Produk" di beranda, dua bahasa. */
+  landing: { shot: string; text: Record<Lang, { line: string; open: string; alt: string }> };
 }
 
 const shotOf = (product: string) => (name: string, alt: string): Screen => ({ src: `/screenshots/${product}/${name}.webp`, alt });
@@ -128,6 +132,79 @@ export const products: Product[] = [
     ],
     closing: { title: 'Siap punya catatan yang dipahami AI Anda?', body: 'Buka Shazydoc dan langsung menulis. Gratis, tanpa daftar.' },
     release: { date: 'Des 2026', title: 'Shazydoc, catatan Markdown untuk Anda dan AI' },
+    landing: {
+      shot: '/screenshots/shazydoc/editor.webp',
+      text: {
+        id: { line: 'Catatan Markdown yang bisa dibaca dan ditulis AI.', open: 'Buka Shazydoc', alt: 'Catatan rencana rilis di Shazydoc dengan checklist dan diagram' },
+        en: { line: 'Markdown notes that AI can read and write.', open: 'Open Shazydoc', alt: 'A release plan in Shazydoc with a checklist and a diagram' },
+      },
+    },
+  },
+  {
+    slug: 'latihskd',
+    name: 'LatihSKD',
+    category: 'belajar',
+    status: 'live',
+    theme: {
+      light: { accent: '#2e4057', onAccent: '#ffffff', container: '#e3e8ee', onContainer: '#1c2836' },
+      dark: { accent: '#8faac8', onAccent: '#191816', container: '#263240', onContainer: '#d6e2ef' },
+    },
+    icon: { type: 'image', src: '/products/latihskd.svg' },
+    forWho: 'Pelamar CPNS yang menyiapkan SKD',
+    line: 'Latihan SKD CPNS di HP: TWK, TIU, TKP, bisa langsung main tanpa daftar.',
+    heroLine: 'Latihan SKD CPNS yang nyaman di HP. Simulasi CAT 110 soal, latihan santai per checkpoint, dan pangkat yang naik setiap kamu berlatih.',
+    priceNote: 'Mulai gratis',
+    primary: { label: 'Latihan gratis', href: 'https://latihskd.shaziadev.id' },
+    ask: { label: 'Tanya via WhatsApp', href: waLink('Halo Shazia Dev, saya mau tanya tentang LatihSKD.') },
+    preview: skdShot('soal', 'Soal TWK di layar latihan LatihSKD'),
+    problem: {
+      title: 'Dari tumpukan PDF soal ke latihan yang bikin balik lagi',
+      before: [
+        'Latihan dari PDF soal yang tidak nyaman dibaca di HP',
+        'Tidak tahu subtes mana yang masih di bawah ambang batas',
+        'Aplikasi latihan minta daftar dan langganan sebelum bisa mencoba',
+      ],
+      after: [
+        'Soal tampil rapi di HP, progres tersimpan otomatis dan tetap jalan saat sinyal jelek',
+        'Hasil per subtes dibandingkan dengan ambang batas TWK 65, TIU 80, TKP 166',
+        'Langsung latihan tanpa daftar. Simulasi pertama gratis',
+      ],
+    },
+    steps: {
+      title: 'Cara kerja LatihSKD',
+      intro: 'Latihan dibagi jadi langkah kecil supaya enak dicicil setiap hari.',
+      items: [
+        {
+          title: 'Pilih paket di jalur latihan',
+          body: 'Mulai dari Simulasi CAT #1 sebagai tes diagnosa. Pangkat dan XP naik setiap kamu menyelesaikan latihan.',
+          screen: skdShot('jalur', 'Beranda LatihSKD dengan pangkat dan jalur paket'),
+        },
+        {
+          title: 'Cicil per checkpoint',
+          body: 'Setiap paket punya peta: checkpoint 20 soal dengan jeda mini game di antaranya, lalu Simulasi CAT di akhir.',
+          screen: skdShot('peta', 'Peta checkpoint satu paket LatihSKD'),
+        },
+        {
+          title: 'Kerjakan soal, buka pembahasan',
+          body: 'Jawaban langsung dicek dan pembahasan dibuka per soal. Di Simulasi CAT, timer 100 menit jalan seperti ujian asli.',
+          screen: skdShot('soal', 'Layar soal LatihSKD'),
+        },
+      ],
+    },
+    faq: [
+      { q: 'Perlu daftar atau install aplikasi?', a: 'Tidak perlu. LatihSKD dibuka dari browser HP dan bisa dipasang ke layar utama. Progres tersimpan di HP kamu.' },
+      { q: 'Gratis?', a: 'Simulasi CAT pertama (110 soal) gratis dan berfungsi sebagai tes diagnosa. Bundle latihan tambahan nanti bisa dibeli putus pakai QRIS, tanpa langganan.' },
+      { q: 'Ada versi untuk laptop?', a: 'LatihSKD bisa dibuka dari browser laptop juga. Kalau mau latihan offline di Chrome, ambil gratis LatihSKD Seri 01 di Toolbox: simulasi 110 soal dengan timer dan pembahasan.' },
+    ],
+    closing: { title: 'Siap latihan SKD dari HP?', body: 'Langsung mulai dari satu soal. Gratis, tanpa daftar.' },
+    release: { date: 'Des 2026', title: 'LatihSKD, latihan SKD CPNS di HP' },
+    landing: {
+      shot: '/screenshots/latihskd/jalur.webp',
+      text: {
+        id: { line: 'Latihan SKD CPNS di HP, tanpa daftar.', open: 'Buka LatihSKD', alt: 'Beranda LatihSKD dengan jalur paket simulasi CAT' },
+        en: { line: 'Practice for Indonesia\'s civil service exam on your phone, no sign-up.', open: 'Open LatihSKD', alt: 'LatihSKD home with its path of practice exams' },
+      },
+    },
   },
   {
     slug: 'toolbox',
@@ -189,65 +266,13 @@ export const products: Product[] = [
     ],
     closing: { title: 'Cari tool yang pas untuk kerja harian Anda?', body: 'Lihat katalog Toolbox. Ada yang gratis, sisanya bayar seikhlasnya mulai Rp2.000.' },
     release: { date: 'Des 2026', title: 'Toolbox, katalog micro-tools UMKM & kreator' },
-  },
-  {
-    slug: 'latihskd',
-    name: 'LatihSKD',
-    category: 'belajar',
-    status: 'live',
-    theme: {
-      light: { accent: '#2e4057', onAccent: '#ffffff', container: '#e3e8ee', onContainer: '#1c2836' },
-      dark: { accent: '#8faac8', onAccent: '#191816', container: '#263240', onContainer: '#d6e2ef' },
+    landing: {
+      shot: '/screenshots/toolbox/katalog.webp',
+      text: {
+        id: { line: 'Tool kecil untuk kerja harian UMKM dan kreator.', open: 'Buka Toolbox', alt: 'Katalog Toolbox berisi ekstensi Chrome dan tool web' },
+        en: { line: 'Small tools for the daily work of small businesses and creators.', open: 'Open Toolbox', alt: 'The Toolbox catalogue of Chrome extensions and web tools' },
+      },
     },
-    icon: { type: 'image', src: '/products/latihskd.svg' },
-    forWho: 'Pelamar CPNS yang menyiapkan SKD',
-    line: 'Latihan SKD CPNS di HP: TWK, TIU, TKP, bisa langsung main tanpa daftar.',
-    heroLine: 'Latihan SKD CPNS yang nyaman di HP. Simulasi CAT 110 soal, latihan santai per checkpoint, dan pangkat yang naik setiap kamu berlatih.',
-    priceNote: 'Mulai gratis',
-    primary: { label: 'Latihan gratis', href: 'https://latihskd.shaziadev.id' },
-    ask: { label: 'Tanya via WhatsApp', href: waLink('Halo Shazia Dev, saya mau tanya tentang LatihSKD.') },
-    preview: skdShot('soal', 'Soal TWK di layar latihan LatihSKD'),
-    problem: {
-      title: 'Dari tumpukan PDF soal ke latihan yang bikin balik lagi',
-      before: [
-        'Latihan dari PDF soal yang tidak nyaman dibaca di HP',
-        'Tidak tahu subtes mana yang masih di bawah ambang batas',
-        'Aplikasi latihan minta daftar dan langganan sebelum bisa mencoba',
-      ],
-      after: [
-        'Soal tampil rapi di HP, progres tersimpan otomatis dan tetap jalan saat sinyal jelek',
-        'Hasil per subtes dibandingkan dengan ambang batas TWK 65, TIU 80, TKP 166',
-        'Langsung latihan tanpa daftar. Simulasi pertama gratis',
-      ],
-    },
-    steps: {
-      title: 'Cara kerja LatihSKD',
-      intro: 'Latihan dibagi jadi langkah kecil supaya enak dicicil setiap hari.',
-      items: [
-        {
-          title: 'Pilih paket di jalur latihan',
-          body: 'Mulai dari Simulasi CAT #1 sebagai tes diagnosa. Pangkat dan XP naik setiap kamu menyelesaikan latihan.',
-          screen: skdShot('jalur', 'Beranda LatihSKD dengan pangkat dan jalur paket'),
-        },
-        {
-          title: 'Cicil per checkpoint',
-          body: 'Setiap paket punya peta: checkpoint 20 soal dengan jeda mini game di antaranya, lalu Simulasi CAT di akhir.',
-          screen: skdShot('peta', 'Peta checkpoint satu paket LatihSKD'),
-        },
-        {
-          title: 'Kerjakan soal, buka pembahasan',
-          body: 'Jawaban langsung dicek dan pembahasan dibuka per soal. Di Simulasi CAT, timer 100 menit jalan seperti ujian asli.',
-          screen: skdShot('soal', 'Layar soal LatihSKD'),
-        },
-      ],
-    },
-    faq: [
-      { q: 'Perlu daftar atau install aplikasi?', a: 'Tidak perlu. LatihSKD dibuka dari browser HP dan bisa dipasang ke layar utama. Progres tersimpan di HP kamu.' },
-      { q: 'Gratis?', a: 'Simulasi CAT pertama (110 soal) gratis dan berfungsi sebagai tes diagnosa. Bundle latihan tambahan nanti bisa dibeli putus pakai QRIS, tanpa langganan.' },
-      { q: 'Ada versi untuk laptop?', a: 'LatihSKD bisa dibuka dari browser laptop juga. Kalau mau latihan offline di Chrome, ambil gratis LatihSKD Seri 01 di Toolbox: simulasi 110 soal dengan timer dan pembahasan.' },
-    ],
-    closing: { title: 'Siap latihan SKD dari HP?', body: 'Langsung mulai dari satu soal. Gratis, tanpa daftar.' },
-    release: { date: 'Des 2026', title: 'LatihSKD, latihan SKD CPNS di HP' },
   },
 ];
 
