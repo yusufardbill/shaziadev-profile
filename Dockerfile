@@ -7,7 +7,11 @@ COPY . .
 # Opsional, isi sebagai Build Args di Dokploy. Kosong = tanpa Umami.
 ARG PUBLIC_UMAMI_SRC=
 ARG PUBLIC_UMAMI_WEBSITE_ID=
-RUN PUBLIC_UMAMI_SRC="$PUBLIC_UMAMI_SRC" PUBLIC_UMAMI_WEBSITE_ID="$PUBLIC_UMAMI_WEBSITE_ID" npm run build
+# Artikel dibaca dari Shazydoc saat build. Tokennya build secret, jadi tidak tersimpan di image.
+# Wajib: tanpa token, build berhenti dan situs yang sedang tayang tidak diganti.
+RUN --mount=type=secret,id=SHAZYDOC_TOKEN \
+    SHAZYDOC_TOKEN="$(cat /run/secrets/SHAZYDOC_TOKEN 2>/dev/null)" SHAZYDOC_REQUIRED=1 \
+    PUBLIC_UMAMI_SRC="$PUBLIC_UMAMI_SRC" PUBLIC_UMAMI_WEBSITE_ID="$PUBLIC_UMAMI_WEBSITE_ID" npm run build
 
 FROM nginx:1.28-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf

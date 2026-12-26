@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "contoh": "node scripts/contoh.mjs",
     "og": "node scripts/og/render.mjs",
     "icons": "node scripts/icons.mjs",
     "test": "node --test 'tests/*.test.ts'",

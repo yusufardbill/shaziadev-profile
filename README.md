@@ -11,6 +11,7 @@ npm run build      # hasil di dist/
 npm run preview    # lihat hasil build
 npm test           # tes logika
 npm run check      # build, lalu periksa hasilnya di Google Chrome
+npm run contoh     # seperti dev, dengan artikel contoh
 ```
 
 `npm run check -- anchors flow` menjalankan cek tertentu saja. `npm run check -- --base https://shaziadev.id` memeriksa situs yang sudah tayang, tanpa build.
@@ -30,6 +31,36 @@ npm run check      # build, lalu periksa hasilnya di Google Chrome
 - Tautan langsung: `/#check`, `/#laporan`, `/#paket`, `/#produk`. Tautan lama `/#jasa-custom` mendarat di `#paket`.
 
 Gambar papan di layar pertama (`src/assets/landing/`) dibuat dari HTML dan Blender. Cara membuatnya ulang ada di `design/landing-v3/README.md`. Setelah itu jalankan `npm run og`.
+
+## Artikel
+
+Artikel ditulis di [Shazydoc](https://shazydoc.cloud), bukan di repo ini. Di catatannya, pilih **Publish to site…**. Shazydoc lalu meminta Dokploy membangun ulang situs, dan artikelnya muncul di `/artikel/`, di beranda (tiga terbaru), di sitemap, dan di RSS. Memperbarui dan menarik artikel juga dari sana.
+
+- Hanya ada di sisi Indonesia. Selama belum ada artikel, menu, bagian beranda, dan `/artikel/` tidak dibuat.
+- **Judul** jadi judul di Google, dan **ringkasan** jadi deskripsinya. Tanpa ringkasan, dipakai awal tulisannya. Tanpa sampul, pratinjau tautannya memakai gambar beranda.
+- HTML mentah tampil sebagai tulisan, sama seperti di Shazydoc.
+- Untuk menautkan artikel lain, pakai alamat lengkapnya (`https://shaziadev.id/artikel/...`). Tautan antarcatatan Shazydoc menjadi teks biasa.
+- Di Mac, `npm run dev` dan `npm run build` jalan tanpa artikel, dengan peringatan. `npm run contoh` memakai artikel contoh dari `scripts/check/fake-shazydoc.mjs`.
+
+Kodenya: `src/lib/shazydoc.ts` (mengambil), `src/lib/article-html.ts` (Markdown ke HTML), `src/data/articles.ts` (artikel siap pakai).
+
+### Setelan sekali saja
+
+1. **Shazydoc:** menu akun, **Sites**, **Add a site**, lalu salin tokennya. Token hanya tampil sekali.
+2. **Dokploy**, aplikasi `shaziadev-web`: tambahkan **build secret** `SHAZYDOC_TOKEN=<token>`, dan nyalakan **Clean cache**. Tanpa Clean cache, Docker memakai ulang hasil build lama dan artikel baru tidak ikut.
+3. **Dokploy**, tab **Deployments**: salin alamat webhook ke setelan situs di Shazydoc, dengan branch `main`.
+
+### Kalau build gagal
+
+Situs yang sedang tayang tidak diganti. Alasannya ada di log Dokploy:
+
+| Pesan | Artinya |
+|---|---|
+| `SHAZYDOC_TOKEN kosong` | Build secret belum dipasang |
+| `Shazydoc menjawab 401` | Token salah atau sudah diganti |
+| `Shazydoc menjawab 403` | Paket Shazydoc tidak lagi mencakup penerbitan |
+| `menjawab 429`, `menjawab 5…`, `tidak bisa dihubungi` | Shazydoc sedang terganggu, sudah dicoba tiga kali. Deploy ulang nanti |
+| `Jawaban Shazydoc tidak dikenal` | Bentuk API-nya berubah. Sesuaikan `src/lib/shazydoc.ts` |
 
 ## Tambah atau ubah produk
 
@@ -61,7 +92,7 @@ Mengikuti pola grup `ucups-playground` di VPS bersama: satu project Dokploy per 
 | Domain | `shaziadev.id` dan `www.shaziadev.id`, port `80`, HTTPS Let's Encrypt |
 | Auto deploy | Aktif: setiap push ke `main` |
 
-Tidak perlu database, volume, atau env. Cek kesehatan: `GET /healthz`.
+Tidak perlu database atau volume. Satu build secret wajib ada: `SHAZYDOC_TOKEN` (lihat [Artikel](#artikel)). Cek kesehatan: `GET /healthz`.
 
 ### Pindah dari GitHub Pages
 
@@ -98,4 +129,5 @@ Hanya di halaman produk. Mengikuti pengaturan perangkat pengunjung, dan tombol m
 ## Desain
 
 - **Beranda:** acuannya `design/landing-v3/` dan `docs/superpowers/specs/2026-12-26-landing-v3-design.md`. Font Rethink Sans dan Spline Sans Mono dari situs sendiri, hijau logo `#10442f`. Gayanya di `src/styles/landing/`, hanya dimuat oleh `src/layouts/Landing.astro`.
+- **Artikel:** acuannya `design/artikel/`. Gayanya sama dengan beranda, di `src/styles/landing/article.css`.
 - **Halaman produk:** acuannya dari Google Stitch, `design/design-v2.html` (terang) dan `design/dark-design-v3.html` (gelap). Font Plus Jakarta Sans, hijau `#166534`. Tiap produk punya warnanya sendiri (`theme` di `site.ts`). Gayanya di `src/styles/site.css`.
