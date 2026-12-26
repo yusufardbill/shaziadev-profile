@@ -32,7 +32,7 @@
 .note--tip { background: var(--color-field-deep); } .note--warning { background: var(--color-sample); } .note--caution { background: var(--color-del); }
 .prose .contains-task-list { list-style: none; padding-left: 0; }
 .prose .contains-task-list li { display: block; position: relative; padding-left: 2.1em; } .prose .task-list-item > * + * { margin-top: var(--space-2xs); }
-.prose .task-list-item input { position: absolute; left: 0; top: 0.25em; margin: 0; }
+.prose .task-list-item input { position: absolute; left: 0; top: calc(0.25em + var(--space-2xs)); margin: 0; }
 .prose .footnotes { padding-top: var(--space-md); border-top: 1px solid var(--color-line); font-size: 1rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .back { margin-block: var(--space-2xl) var(--section-gap-s); padding-top: var(--space-lg); border-top: 1px solid var(--color-line); font-weight: 700; } .back a { display: inline-flex; align-items: center; min-height: 44px; }

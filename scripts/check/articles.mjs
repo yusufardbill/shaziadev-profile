@@ -1,5 +1,5 @@
 // Daftar artikel, halaman baca, dan jalan masuknya. Isinya dari fake-shazydoc.mjs.
-import { check, isVisible, openPage } from './helpers.mjs';
+import { check, hold, isVisible, openPage, sleep } from './helpers.mjs';
 import { samples } from './fake-shazydoc.mjs';
 
 const SCREENS = [[1440, 900], [390, 844]];
@@ -129,5 +129,66 @@ check('articles-safe', async () => {
   });
   if (got.tags) bad.push(`${got.tags} elemen mentah lolos`);
   for (const t of ["<script>alert(‘kalimat’)</script>", "<script>alert('blok')</script>", 'onerror="alert(\'gambar\')"', 'tautan aneh']) if (!got.text.includes(t)) bad.push(`tidak tampil sebagai tulisan: ${t}`);
+  return bad;
+});
+
+const drawn = (page) =>
+  page.$$eval('.prose pre.mermaid', (els) =>
+    els.map((e) => {
+      const svg = e.querySelector('svg');
+      const box = svg?.getBoundingClientRect();
+      return {
+        text: e.textContent.trim().slice(0, 30),
+        svg: !!svg,
+        height: Math.round(box?.height ?? 0),
+        node: Math.round(svg?.querySelector('.node')?.getBoundingClientRect().width ?? 0),
+        outside: svg ? [...svg.querySelectorAll('.node')].filter((n) => { const r = n.getBoundingClientRect(); return r.right > box.right + 1 || r.bottom > box.bottom + 1; }).length : 0,
+        scrolls: e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === 'auto',
+        visible: getComputedStyle(e).visibility !== 'hidden' && e.clientHeight > 40,
+      };
+    }),
+  );
+const settled = (page, n) => page.waitForFunction((k) => document.querySelectorAll('pre.mermaid svg').length >= k, { timeout: 8000 }, n).catch(() => null);
+
+check('diagrams', async () => {
+  const bad = [];
+  for (const reduced of [false, true])
+    for (const [width, height] of SCREENS) {
+      const say = (m) => bad.push(`${width}${reduced ? ' kurangi gerak' : ''}: ${m}`);
+      const one = await openPage(url(full), { width, height, reduced });
+      await settled(one, 1);
+      const [d] = await drawn(one);
+      if (!d.svg) { say('diagram tidak digambar'); continue; }
+      if (d.node < 80 || d.height > 400 || d.outside) say(`diagram salah ukur: ${JSON.stringify(d)}`);
+      if (d.scrolls !== width < 800) say(`diagram ${d.scrolls ? '' : 'tidak '}bisa digeser`);
+      const font = await one.$eval('.mermaid .nodeLabel', (e) => getComputedStyle(e).fontFamily);
+      if (!font.includes('Rethink Sans')) say(`font diagram ${font}`);
+
+      const three = await openPage(url(updated), { width, height, reduced });
+      await settled(three, 2);
+      await sleep(300);
+      const got = await drawn(three);
+      if (!same(got.map((g) => g.svg), [true, false, true])) say(`diagram jadi: ${got.map((g) => g.svg)}`);
+      if (!got[1].text.startsWith('flowchart LR') || !got[1].visible) say('sumber diagram yang salah tidak terlihat');
+      if (/syntax error/i.test(await three.evaluate(() => document.body.textContent))) say('muncul "Syntax error"');
+      const left = await three.evaluate(() => [...document.body.children].filter((e) => !['HEADER', 'MAIN', 'FOOTER', 'SCRIPT'].includes(e.tagName)).map((e) => e.id || e.tagName));
+      if (left.length) say(`sisa di halaman: ${left}`);
+      if ((await three.evaluate(() => document.documentElement.scrollWidth - innerWidth)) > 0) say('halaman bisa digeser');
+      if (three.errors.length || one.errors.length) say(`${one.errors} ${three.errors}`);
+    }
+
+  const own = (page) => page.requests.filter((u) => u.includes('/_astro/') && u.endsWith('.js'));
+  const none = await openPage(url(bare));
+  if (own(none).length) bad.push(`artikel tanpa diagram memuat ${own(none)}`);
+
+  const plain = await openPage(url(full), { noJs: true });
+  if (!(await drawn(plain))[0].text.startsWith('flowchart LR')) bad.push('tanpa JavaScript: sumber tidak tampil');
+  let blocked = 0;
+  const cut = await openPage(url(full), { before: hold((r) => /mermaid/i.test(r.url()) && ++blocked > 0, Infinity) });
+  await sleep(800);
+  if (!blocked) bad.push('berkas Mermaid tidak ketemu untuk diblokir');
+  const [c] = await drawn(cut);
+  if (c.svg || !c.visible || !c.text.startsWith('flowchart LR')) bad.push(`Mermaid diblokir: ${JSON.stringify(c)}`);
+  if (cut.errors.length) bad.push(`Mermaid diblokir: ${cut.errors}`);
   return bad;
 });

@@ -27,3 +27,8 @@ const page = { title: `${a.title} | Shazia Dev`, description: a.metaDescription 
     </div>
   </article>
 </Reading>
+{a.hasDiagram && (
+  <script>
+    import '../../scripts/diagrams';
+  </script>
+)}
