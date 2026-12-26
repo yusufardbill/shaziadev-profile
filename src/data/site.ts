@@ -1,5 +1,5 @@
 // Satu sumber data untuk seluruh katalog.
-// Produk baru = tambah satu objek di `products`. Halaman /produk/<slug> dibuat otomatis.
+// Produk baru = tambah satu objek di `products`. Halaman /produk/<slug> dan kartunya di beranda dibuat otomatis.
 
 export const WA_NUMBER = '6285189260535';
 export const WA_DISPLAY = '0851-8926-0535';
@@ -8,8 +8,7 @@ export const waLink = (text?: string) =>
   `https://wa.me/${WA_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 
 export const WA_PLAIN = waLink();
-export const WA_CUSTOM = waLink('Halo Shazia Dev, saya mau diskusi solusi AI custom untuk usaha saya.');
-export const WA_IDEA = waLink('Halo Shazia Dev, saya mau usulkan ide produk AI.');
+export const WA_IDEA = waLink('Halo Shazia Dev, mau usulkan ide produk AI.');
 
 export const categories = {
   dokumen: 'Catatan & Dokumentasi',
@@ -17,6 +16,8 @@ export const categories = {
   belajar: 'Pendidikan',
 } as const;
 export type CategoryId = keyof typeof categories;
+
+export type Lang = 'id' | 'en';
 
 export type Status = 'live' | 'segera';
 export const statusLabel: Record<Status, string> = { live: 'Live', segera: 'Segera hadir' };
@@ -58,7 +59,8 @@ export interface Product {
   };
   faq: { q: string; a: string }[];
   closing: { title: string; body: string };
-  release: { date: string; title: string };
+  /** Bagian "Produk" di beranda, dua bahasa. */
+  landing: { shot: string; text: Record<Lang, { line: string; open: string; alt: string }> };
 }
 
 const shotOf = (product: string) => (name: string, alt: string): Screen => ({ src: `/screenshots/${product}/${name}.webp`, alt });
@@ -78,11 +80,11 @@ export const products: Product[] = [
     },
     icon: { type: 'image', src: '/products/shazydoc.svg' },
     forWho: 'Developer, penulis & tim produk',
-    line: 'Catatan Markdown yang bisa dibaca dan ditulis AI Anda. Langsung pakai tanpa akun.',
-    heroLine: 'Catatan Markdown yang tersimpan di browser Anda dan bisa dibaca atau ditulis AI seperti Claude, Cursor, dan Codex. Langsung pakai tanpa akun.',
+    line: 'Catatan Markdown yang bisa dibaca dan ditulis AI-mu. Langsung pakai tanpa akun.',
+    heroLine: 'Catatan Markdown yang tersimpan di browsermu dan bisa dibaca atau ditulis AI seperti Claude, Cursor, dan Codex. Langsung pakai tanpa akun.',
     priceNote: 'Mulai gratis',
     primary: { label: 'Coba gratis', href: 'https://shazydoc.cloud' },
-    ask: { label: 'Tanya via WhatsApp', href: waLink('Halo Shazia Dev, saya mau tanya tentang Shazydoc.') },
+    ask: { label: 'Tanya via WhatsApp', href: waLink('Halo Shazia Dev, mau tanya tentang Shazydoc.') },
     preview: shazyShot('editor', 'Catatan rencana rilis di editor Shazydoc, lengkap dengan checklist dan diagram'),
     problem: {
       title: 'Dari dokumen tercecer ke satu sumber yang dipahami AI',
@@ -93,7 +95,7 @@ export const products: Product[] = [
       ],
       after: [
         'Semua catatan ada di satu tempat, rapi dengan tag dan link antar catatan',
-        'AI membaca catatan Anda langsung lewat MCP, tanpa salin tempel',
+        'AI membaca catatanmu langsung lewat MCP, tanpa salin tempel',
         'Template siap pakai untuk PRD, ADR, laporan bug, notulen, dan lainnya',
       ],
     },
@@ -103,7 +105,7 @@ export const products: Product[] = [
       items: [
         {
           title: 'Buka dan langsung menulis',
-          body: 'Tulis dengan Markdown, lengkap dengan checklist, gambar, dan diagram Mermaid. Catatan tersimpan di browser Anda, tanpa perlu daftar.',
+          body: 'Tulis dengan Markdown, lengkap dengan checklist, gambar, dan diagram Mermaid. Catatan tersimpan di browsermu, tanpa perlu daftar.',
           screen: shazyShot('editor', 'Editor Shazydoc'),
         },
         {
@@ -112,83 +114,28 @@ export const products: Product[] = [
           screen: shazyShot('template', 'Daftar template di Shazydoc'),
         },
         {
-          title: 'Sambungkan ke AI Anda',
-          body: 'Masuk ke akun, nyalakan sinkronisasi, lalu hubungkan Claude, Cursor, atau Codex lewat MCP. Anda yang menentukan aksesnya: hanya baca, hanya mengusulkan, atau baca dan tulis.',
+          title: 'Sambungkan ke AI-mu',
+          body: 'Masuk ke akun, nyalakan sinkronisasi, lalu hubungkan Claude, Cursor, atau Codex lewat MCP. Kamu yang menentukan aksesnya: hanya baca, hanya mengusulkan, atau baca dan tulis.',
           screen: shazyShot('mcp', 'Panduan menghubungkan alat AI ke Shazydoc lewat MCP'),
         },
       ],
     },
     faq: [
-      { q: 'Perlu bikin akun?', a: 'Tidak perlu untuk menulis. Akun baru dibutuhkan kalau Anda mau sinkronisasi antar perangkat, bekerja dalam tim, atau menghubungkan AI.' },
-      { q: 'Gratis?', a: 'Ya, menulis di browser gratis tanpa batas jumlah catatan. Dengan akun gratis, Anda dapat sinkronisasi sampai 50 catatan atau 1 MB di 1 perangkat, plus 100 panggilan AI per hari. Harga paket Pro dan tim belum diumumkan.' },
-      { q: 'Catatan saya disimpan di mana?', a: 'Di browser Anda, dan tidak dikirim ke server selama sinkronisasi belum dinyalakan. Cadangkan secara berkala lewat menu backup, karena catatan ikut hilang kalau data browser dihapus.' },
-      { q: 'Apakah AI bisa menghapus catatan saya?', a: 'Tidak. AI tidak bisa menghapus catatan. Kalau Anda memberi akses tulis, versi lama tetap tersimpan di riwayat dan bisa dikembalikan.' },
+      { q: 'Perlu bikin akun?', a: 'Tidak perlu untuk menulis. Akun baru dibutuhkan kalau kamu mau sinkronisasi antar perangkat, bekerja dalam tim, atau menghubungkan AI.' },
+      { q: 'Gratis?', a: 'Ya, menulis di browser gratis tanpa batas jumlah catatan. Dengan akun gratis, kamu dapat sinkronisasi sampai 50 catatan atau 1 MB di 1 perangkat, plus 100 panggilan AI per hari. Harga paket Pro dan tim belum diumumkan.' },
+      { q: 'Catatannya disimpan di mana?', a: 'Di browsermu, dan tidak dikirim ke server selama sinkronisasi belum dinyalakan. Cadangkan secara berkala lewat menu backup, karena catatan ikut hilang kalau data browser dihapus.' },
+      { q: 'Apakah AI bisa menghapus catatan?', a: 'Tidak. AI tidak bisa menghapus catatan. Kalau kamu memberi akses tulis, versi lama tetap tersimpan di riwayat dan bisa dikembalikan.' },
       { q: 'Tampilannya bahasa Indonesia?', a: 'Tampilan aplikasinya berbahasa Inggris, tetapi isi catatan bebas pakai bahasa apa saja.' },
-      { q: 'Bisa dipasang di server sendiri?', a: 'Bisa. Kode Shazydoc berlisensi AGPL-3.0 dan bisa dijalankan di server Anda sendiri.' },
+      { q: 'Bisa dipasang di server sendiri?', a: 'Bisa. Kode Shazydoc berlisensi AGPL-3.0 dan bisa dijalankan di servermu sendiri.' },
     ],
-    closing: { title: 'Siap punya catatan yang dipahami AI Anda?', body: 'Buka Shazydoc dan langsung menulis. Gratis, tanpa daftar.' },
-    release: { date: 'Des 2026', title: 'Shazydoc, catatan Markdown untuk Anda dan AI' },
-  },
-  {
-    slug: 'toolbox',
-    name: 'Toolbox',
-    category: 'tools',
-    status: 'live',
-    theme: {
-      light: { accent: '#92400e', onAccent: '#ffffff', container: '#fef3c7', onContainer: '#451a03' },
-      dark: { accent: '#f5b85c', onAccent: '#2a1700', container: '#3d2a10', onContainer: '#fde2b5' },
+    closing: { title: 'Siap punya catatan yang dipahami AI-mu?', body: 'Buka Shazydoc dan langsung menulis. Gratis, tanpa daftar.' },
+    landing: {
+      shot: '/screenshots/shazydoc/editor.webp',
+      text: {
+        id: { line: 'Catatan Markdown yang bisa dibaca dan ditulis AI.', open: 'Buka Shazydoc', alt: 'Catatan rencana rilis di Shazydoc dengan checklist dan diagram' },
+        en: { line: 'Markdown notes that AI can read and write.', open: 'Open Shazydoc', alt: 'A release plan in Shazydoc with a checklist and a diagram' },
+      },
     },
-    icon: { type: 'symbol', name: 'box' },
-    forWho: 'UMKM, affiliate & kreator konten',
-    line: 'Micro-tools siap pakai untuk kerja harian. Sekali bayar pakai QRIS, tanpa langganan.',
-    heroLine: 'Ekstensi Chrome dan micro-tools siap pakai untuk kerja harian UMKM dan kreator. Bayar seikhlasnya pakai QRIS, file langsung bisa diunduh.',
-    priceNote: 'Mulai Rp2.000',
-    primary: { label: 'Lihat katalog', href: 'https://toolbox.shaziadev.id' },
-    ask: { label: 'Tanya via WhatsApp', href: waLink('Halo Shazia Dev, saya mau tanya tentang produk di Toolbox.') },
-    preview: tbShot('katalog', 'Katalog Toolbox berisi ekstensi Chrome untuk UMKM dan kreator'),
-    problem: {
-      title: 'Dari kerja manual berulang ke satu klik',
-      before: [
-        'Posting konten yang sama satu per satu ke X, Threads, LinkedIn, dan Facebook',
-        'Link affiliate Shopee, TikTok Shop, dan Tokopedia tercecer di catatan dan chat',
-        'Tool sejenis rata-rata minta langganan bulanan, padahal dipakai sesekali',
-      ],
-      after: [
-        'Tulis sekali, postingan untuk semua kanal langsung siap dari browser',
-        'Link affiliate tersimpan rapi dan bisa diubah jadi postingan WhatsApp atau utas Threads',
-        'Sekali bayar seikhlasnya mulai Rp2.000, tool jadi milik Anda tanpa tagihan bulanan',
-      ],
-    },
-    steps: {
-      title: 'Cara kerja Toolbox',
-      intro: 'Pilih tool, bayar pakai QRIS, lalu unduh. Tanpa daftar akun dan tanpa keranjang belanja.',
-      items: [
-        {
-          title: 'Pilih tool di katalog',
-          body: 'Ada KirimSerentak, AffiliStash, KirimLeads WA, EstafetKonteks, dan tool lain. Sebagian bisa diambil gratis.',
-          screen: tbShot('katalog', 'Katalog Toolbox'),
-        },
-        {
-          title: 'Lihat detail, lalu beli',
-          body: 'Setiap tool punya penjelasan, gambar, dan langkah pakai. Tekan "Beli Sekarang" kalau sudah cocok.',
-          screen: tbShot('detail', 'Halaman detail tool KirimSerentak'),
-        },
-        {
-          title: 'Bayar seikhlasnya, langsung unduh',
-          body: 'Cukup isi nama, pilih nominal, lalu bayar pakai QRIS dari DANA, GoPay, OVO, atau m-banking. Setelah pembayaran terverifikasi, link unduhan dan panduan instalasi langsung muncul.',
-          screen: tbShot('checkout', 'Halaman checkout Toolbox dengan pilihan nominal seikhlasnya'),
-        },
-      ],
-    },
-    faq: [
-      { q: 'Berapa harganya?', a: 'Kebanyakan tool bisa dibayar seikhlasnya mulai Rp2.000, dan ada juga yang gratis. Cukup sekali bayar, tanpa langganan.' },
-      { q: 'Perlu bikin akun?', a: 'Tidak perlu. Cukup isi nama saat checkout. Email boleh dikosongkan.' },
-      { q: 'Bayarnya pakai apa?', a: 'QRIS, jadi bisa dari DANA, GoPay, OVO, atau aplikasi m-banking. Pembayaran diverifikasi otomatis.' },
-      { q: 'Kalau link unduhannya hilang?', a: 'Link unduhan berlaku 72 jam. Kalau ada kendala, hubungi kami lewat WhatsApp dan kami bantu sampai tool-nya jalan.' },
-      { q: 'Tool-nya jalan di mana?', a: 'Sebagian besar berupa ekstensi Google Chrome di laptop atau PC. Panduan instalasinya muncul begitu pembayaran selesai.' },
-    ],
-    closing: { title: 'Cari tool yang pas untuk kerja harian Anda?', body: 'Lihat katalog Toolbox. Ada yang gratis, sisanya bayar seikhlasnya mulai Rp2.000.' },
-    release: { date: 'Des 2026', title: 'Toolbox, katalog micro-tools UMKM & kreator' },
   },
   {
     slug: 'latihskd',
@@ -205,7 +152,7 @@ export const products: Product[] = [
     heroLine: 'Latihan SKD CPNS yang nyaman di HP. Simulasi CAT 110 soal, latihan santai per checkpoint, dan pangkat yang naik setiap kamu berlatih.',
     priceNote: 'Mulai gratis',
     primary: { label: 'Latihan gratis', href: 'https://latihskd.shaziadev.id' },
-    ask: { label: 'Tanya via WhatsApp', href: waLink('Halo Shazia Dev, saya mau tanya tentang LatihSKD.') },
+    ask: { label: 'Tanya via WhatsApp', href: waLink('Halo Shazia Dev, mau tanya tentang LatihSKD.') },
     preview: skdShot('soal', 'Soal TWK di layar latihan LatihSKD'),
     problem: {
       title: 'Dari tumpukan PDF soal ke latihan yang bikin balik lagi',
@@ -247,7 +194,80 @@ export const products: Product[] = [
       { q: 'Ada versi untuk laptop?', a: 'LatihSKD bisa dibuka dari browser laptop juga. Kalau mau latihan offline di Chrome, ambil gratis LatihSKD Seri 01 di Toolbox: simulasi 110 soal dengan timer dan pembahasan.' },
     ],
     closing: { title: 'Siap latihan SKD dari HP?', body: 'Langsung mulai dari satu soal. Gratis, tanpa daftar.' },
-    release: { date: 'Des 2026', title: 'LatihSKD, latihan SKD CPNS di HP' },
+    landing: {
+      shot: '/screenshots/latihskd/jalur.webp',
+      text: {
+        id: { line: 'Latihan SKD CPNS di HP, tanpa daftar.', open: 'Buka LatihSKD', alt: 'Beranda LatihSKD dengan jalur paket simulasi CAT' },
+        en: { line: 'Practice for Indonesia\'s civil service exam on your phone, no sign-up.', open: 'Open LatihSKD', alt: 'LatihSKD home with its path of practice exams' },
+      },
+    },
+  },
+  {
+    slug: 'toolbox',
+    name: 'Toolbox',
+    category: 'tools',
+    status: 'live',
+    theme: {
+      light: { accent: '#92400e', onAccent: '#ffffff', container: '#fef3c7', onContainer: '#451a03' },
+      dark: { accent: '#f5b85c', onAccent: '#2a1700', container: '#3d2a10', onContainer: '#fde2b5' },
+    },
+    icon: { type: 'symbol', name: 'box' },
+    forWho: 'UMKM, affiliate & kreator konten',
+    line: 'Micro-tools siap pakai untuk kerja harian. Sekali bayar pakai QRIS, tanpa langganan.',
+    heroLine: 'Ekstensi Chrome dan micro-tools siap pakai untuk kerja harian UMKM dan kreator. Bayar seikhlasnya pakai QRIS, file langsung bisa diunduh.',
+    priceNote: 'Mulai Rp2.000',
+    primary: { label: 'Lihat katalog', href: 'https://toolbox.shaziadev.id' },
+    ask: { label: 'Tanya via WhatsApp', href: waLink('Halo Shazia Dev, mau tanya tentang produk di Toolbox.') },
+    preview: tbShot('katalog', 'Katalog Toolbox berisi ekstensi Chrome untuk UMKM dan kreator'),
+    problem: {
+      title: 'Dari kerja manual berulang ke satu klik',
+      before: [
+        'Posting konten yang sama satu per satu ke X, Threads, LinkedIn, dan Facebook',
+        'Link affiliate Shopee, TikTok Shop, dan Tokopedia tercecer di catatan dan chat',
+        'Tool sejenis rata-rata minta langganan bulanan, padahal dipakai sesekali',
+      ],
+      after: [
+        'Tulis sekali, postingan untuk semua kanal langsung siap dari browser',
+        'Link affiliate tersimpan rapi dan bisa diubah jadi postingan WhatsApp atau utas Threads',
+        'Sekali bayar seikhlasnya mulai Rp2.000, tool jadi milikmu tanpa tagihan bulanan',
+      ],
+    },
+    steps: {
+      title: 'Cara kerja Toolbox',
+      intro: 'Pilih tool, bayar pakai QRIS, lalu unduh. Tanpa daftar akun dan tanpa keranjang belanja.',
+      items: [
+        {
+          title: 'Pilih tool di katalog',
+          body: 'Ada KirimSerentak, AffiliStash, KirimLeads WA, EstafetKonteks, dan tool lain. Sebagian bisa diambil gratis.',
+          screen: tbShot('katalog', 'Katalog Toolbox'),
+        },
+        {
+          title: 'Lihat detail, lalu beli',
+          body: 'Setiap tool punya penjelasan, gambar, dan langkah pakai. Tekan "Beli Sekarang" kalau sudah cocok.',
+          screen: tbShot('detail', 'Halaman detail tool KirimSerentak'),
+        },
+        {
+          title: 'Bayar seikhlasnya, langsung unduh',
+          body: 'Cukup isi nama, pilih nominal, lalu bayar pakai QRIS dari DANA, GoPay, OVO, atau m-banking. Setelah pembayaran terverifikasi, link unduhan dan panduan instalasi langsung muncul.',
+          screen: tbShot('checkout', 'Halaman checkout Toolbox dengan pilihan nominal seikhlasnya'),
+        },
+      ],
+    },
+    faq: [
+      { q: 'Berapa harganya?', a: 'Kebanyakan tool bisa dibayar seikhlasnya mulai Rp2.000, dan ada juga yang gratis. Cukup sekali bayar, tanpa langganan.' },
+      { q: 'Perlu bikin akun?', a: 'Tidak perlu. Cukup isi nama saat checkout. Email boleh dikosongkan.' },
+      { q: 'Bayarnya pakai apa?', a: 'QRIS, jadi bisa dari DANA, GoPay, OVO, atau aplikasi m-banking. Pembayaran diverifikasi otomatis.' },
+      { q: 'Kalau link unduhannya hilang?', a: 'Link unduhan berlaku 72 jam. Kalau ada kendala, hubungi kami lewat WhatsApp dan kami bantu sampai tool-nya jalan.' },
+      { q: 'Tool-nya jalan di mana?', a: 'Sebagian besar berupa ekstensi Google Chrome di laptop atau PC. Panduan instalasinya muncul begitu pembayaran selesai.' },
+    ],
+    closing: { title: 'Cari tool yang pas untuk kerja harianmu?', body: 'Lihat katalog Toolbox. Ada yang gratis, sisanya bayar seikhlasnya mulai Rp2.000.' },
+    landing: {
+      shot: '/screenshots/toolbox/katalog.webp',
+      text: {
+        id: { line: 'Tool kecil untuk kerja harian UMKM dan kreator.', open: 'Buka Toolbox', alt: 'Katalog Toolbox berisi ekstensi Chrome dan tool web' },
+        en: { line: 'Small tools for the daily work of small businesses and creators.', open: 'Open Toolbox', alt: 'The Toolbox catalogue of Chrome extensions and web tools' },
+      },
+    },
   },
 ];
 

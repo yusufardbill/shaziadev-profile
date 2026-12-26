@@ -1,0 +1,57 @@
+// npm run check                      bangun situs, lalu jalankan semua cek
+// npm run check -- anchors flow      hanya cek tertentu
+// npm run check -- --base <URL>      periksa situs yang sudah tayang, tanpa build
+import { spawn, spawnSync } from 'node:child_process';
+import { readdirSync } from 'node:fs';
+import { createServer } from 'node:net';
+import { checks, closeBrowsers, closePages, sleep, state } from './helpers.mjs';
+
+const args = process.argv.slice(2);
+const at = args.indexOf('--base');
+if (at >= 0) {
+  state.base = args.splice(at, 2)[1].replace(/\/$/, '');
+  state.live = true;
+}
+
+for (const f of readdirSync(new URL('.', import.meta.url))) {
+  if (f.endsWith('.mjs') && !['run.mjs', 'helpers.mjs'].includes(f)) await import(`./${f}`);
+}
+const unknown = args.filter((a) => !checks.has(a));
+if (unknown.length) throw new Error(`Cek tidak dikenal: ${unknown}. Yang ada: ${[...checks.keys()]}`);
+
+let server;
+if (!state.live) {
+  const build = spawnSync('npx', ['astro', 'build'], { encoding: 'utf8' });
+  if (build.status !== 0) {
+    console.error(build.stdout, build.stderr);
+    process.exit(1);
+  }
+  const port = await new Promise((r) => {
+    const s = createServer().listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)); });
+  });
+  state.base = `http://127.0.0.1:${port}`;
+  server = spawn(process.execPath, ['node_modules/astro/bin/astro.mjs', 'preview', '--host', '127.0.0.1', '--port', String(port), '--ignore-lock'], { stdio: 'ignore' });
+  for (let i = 0; i < 50; i++) {
+    if (await fetch(state.base).then((r) => r.ok, () => false)) break;
+    await sleep(200);
+  }
+}
+
+let failed = 0;
+try {
+  for (const [name, { fn, needsDist }] of checks) {
+    if (args.length && !args.includes(name)) continue;
+    if (needsDist && state.live) { console.log(`lewat ${name} (membaca dist/)`); continue; }
+    let problems;
+    try { problems = await fn(); } catch (e) { problems = [`berhenti: ${e.message}`]; }
+    await closePages();
+    console.log(`${problems.length ? 'GAGAL' : 'ok   '} ${name}`);
+    for (const p of problems) console.log(`      ${p}`);
+    if (problems.length) failed++;
+  }
+} finally {
+  await closeBrowsers();
+  server?.kill();
+}
+console.log(failed ? `${failed} cek gagal` : 'semua cek lolos');
+process.exit(failed ? 1 : 0);

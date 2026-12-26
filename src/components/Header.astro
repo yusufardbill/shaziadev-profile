@@ -1,10 +1,6 @@
 ---
 import Icon from './Icon.astro';
 import { WA_PLAIN } from '../data/site';
-
-interface Props { home?: boolean }
-const { home = false } = Astro.props;
-const base = home ? '' : '/';
 ---
 <header class="header">
   <div class="wrap header__row">
@@ -13,8 +9,8 @@ const base = home ? '' : '/';
       <span class="brand__name">shaziadev</span>
     </a>
     <nav class="nav" aria-label="Utama">
-      <a href={`${base}#produk`} class="nav__link">Produk</a>
-      <a href={`${base}#jasa-custom`} class="nav__link">Jasa Custom</a>
+      <a href="/#produk" class="nav__link">Produk</a>
+      <a href="/#paket" class="nav__link">Layanan</a>
       <!-- Ganti tema. Ikon yang tampil diatur CSS dari data-theme, label diperbarui script. -->
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Ganti ke mode gelap" title="Ganti tema">
         <Icon name="moon" size={18} class="theme-toggle__moon" />

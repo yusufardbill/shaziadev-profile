@@ -1,29 +1,20 @@
 ---
-// Kartu produk standar. Seluruh kartu bisa diklik ke halaman detail; tombol CTA tetap terpisah.
+// Kartu "Produk lain" di halaman produk. Seluruh kartu bisa diklik ke halaman detail.
 import ProductIcon from './ProductIcon.astro';
 import StatusBadge from './StatusBadge.astro';
 import { categories, productUrl, themeStyle, type Product } from '../data/site';
 
-interface Props { product: Product; cta?: 'primary' | 'detail'; preview?: boolean; vt?: boolean; from?: string }
-const { product: p, cta = 'primary', preview = true, vt = true, from = 'katalog' } = Astro.props;
-const external = cta === 'primary' && /^https?:/.test(p.primary.href);
-const ctaHref = cta === 'primary' ? p.primary.href : productUrl(p);
-const ctaLabel = cta === 'primary' ? (p.status === 'segera' ? 'Kabari saya' : p.primary.label) : 'Lihat detail';
+interface Props { product: Product; from: string }
+const { product: p, from } = Astro.props;
 ---
-<article
-  class="card pcard pt"
-  data-reveal
-  data-status={p.status}
-  data-category={p.category}
-  style={themeStyle(p)}
->
+<article class="card pcard pt" data-reveal style={themeStyle(p)}>
   <div class="pcard__top">
     <div class="pcard__head">
       <div class="pcard__id">
-        <ProductIcon product={p} vt={vt} />
+        <ProductIcon product={p} vt />
         <div>
           <h3 class="h-sm">
-            <a href={productUrl(p)} class="pcard__link" style={vt ? `view-transition-name:vt-name-${p.slug}` : undefined}>{p.name}</a>
+            <a href={productUrl(p)} class="pcard__link" style={`view-transition-name:vt-name-${p.slug}`}>{p.name}</a>
           </h3>
           <span class="tag muted">{categories[p.category]}</span>
         </div>
@@ -34,20 +25,9 @@ const ctaLabel = cta === 'primary' ? (p.status === 'segera' ? 'Kabari saya' : p.
       <p class="label accent-text">Untuk: {p.forWho}</p>
       <p class="muted">{p.line}</p>
     </div>
-    {preview && (
-      <div class="pcard__preview" style={vt ? `view-transition-name:vt-shot-${p.slug}` : undefined}>
-        <img src={p.preview.src} alt="" width="780" height="1688" loading="lazy" />
-      </div>
-    )}
   </div>
   <div class="pcard__foot">
     <span class:list={['label', p.status === 'segera' && 'muted']}>{p.priceNote}</span>
-    <a
-      href={ctaHref}
-      class="btn btn--sm btn--accent pcard__cta"
-      {...(external || ctaHref.startsWith('https://wa.me') ? { target: '_blank', rel: 'noopener' } : {})}
-      data-umami-event={`cta-${p.slug}`}
-      data-umami-event-from={from}
-    >{ctaLabel}</a>
+    <a href={productUrl(p)} class="btn btn--sm btn--accent pcard__cta" data-umami-event={`cta-${p.slug}`} data-umami-event-from={from}>Lihat detail</a>
   </div>
 </article>

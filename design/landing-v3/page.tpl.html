@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shazia Dev: pre-launch check untuk aplikasimu</title>
+<meta name="description" content="Aplikasimu diperiksa Senior Software Engineer sebelum release, dari tampilan sampai server.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400..800&family=Spline+Sans+Mono:wght@500;600&display=swap">
+<script>document.documentElement.className = matchMedia("(prefers-reduced-motion: reduce)").matches ? "js" : "js hero-wait"</script>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="dist/app.js"></script></head><body>
+<header class="hero">
+  <div class="container">
+    <nav class="nav" aria-label="Utama"><a class="wordmark" href="#" aria-label="Shazia Dev, beranda">{{logo}}shaziadev</a>
+      <ul><li><a href="#check">Check</a></li><li class="wide-only"><a href="#laporan">Laporan</a></li><li><a href="#paket">Paket</a></li><li><a href="#produk">Produk</a></li></ul></nav>
+    <div class="hero__say">
+      <h1><span>Yakin Aplikasimu Aman</span> <span>Sebelum Release?</span></h1>
+      <div class="hero__row">
+        <p class="lede">Atau mau dibantu check oleh Senior Software Engineer?</p>
+        <a class="btn" href="{{wa}}">Minta pre-launch check</a>
+        <a class="quiet" href="#laporan">Lihat contoh laporan</a>
+      </div>
+    </div>
+  </div>
+  <div class="stage"><picture><source media="(max-width: 60rem)" srcset="boards-m.webp" width="1400" height="1640">
+  <img class="boards" src="boards.webp" width="3000" height="1334" fetchpriority="high" alt="Aplikasi contoh dipisah menjadi empat papan: tampilan, kode, database, dan server. Satu baris kode menyala merah."></picture>
+  <canvas class="boards boards-live" data-labels="Tampilan,Kode,Database,Server" aria-hidden="true"></canvas></div>
+</header>
+<main>
+<section class="why" id="check"><div class="container">
+  <h2>Jalan lancar belum tentu aman.</h2>
+  <table class="cases">
+    <thead><tr><th scope="col">Waktu kamu coba</th><th scope="col">Waktu orang iseng coba</th></tr></thead>
+    <tbody>
+      <tr><td>Login berhasil.</td><td>Ganti satu angka di alamatnya, pesanan orang lain ikut terbuka.</td></tr>
+      <tr><td>Pembayaran masuk.</td><td>Kirim kabar lunas palsu, barang tetap dikirim.</td></tr>
+      <tr><td>Data tersimpan.</td><td>Server rusak sekali, cadangannya ternyata tidak bisa dipulihkan.</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="what"><div class="container">
+  <h2>Empat lapisan yang dicek</h2>
+  <div class="layers">
+    <div class="layer layer--ui"><h3>Tampilan</h3><ul><li>Form dan pesan error</li><li>Kecepatan di HP</li><li>Data yang ikut terkirim ke browser</li></ul></div>
+    <div class="layer layer--code"><h3>Kode</h3><ul><li>Login dan hak akses</li><li>Alur pembayaran</li><li>Kunci rahasia dan paket usang</li></ul></div>
+    <div class="layer layer--db"><h3>Database</h3><ul><li>Akses dari luar</li><li>Penyimpanan data pribadi</li><li>Cadangan dan pemulihannya</li></ul></div>
+    <div class="layer layer--server"><h3>Server</h3><ul><li>HTTPS dan port terbuka</li><li>Pembaruan sistem</li><li>Log dan pemantauan</li></ul></div>
+  </div>
+</div></section>
+
+<section class="how"><div class="container">
+  <h2>Sejauh apa pengecekannya?</h2>
+  <ol class="depth">
+    <li><h3>Dari luar</h3><p>Aplikasimu dibuka seperti pengunjung biasa, lalu semua yang terlihat dicatat.</p></li>
+    <li><h3>Dari dalam</h3><p>Kodenya dibaca, terutama login, pembayaran, dan data pelanggan.</p></li>
+    <li><h3>Dicoba langsung</h3><p>Celahnya diuji di staging dengan akun percobaan.</p></li>
+  </ol>
+  <p class="limit">Servermu tidak dibanjiri, datamu tidak diubah, dan data pelanggan asli tidak disentuh. Ini pengecekan dasar, bukan sertifikasi keamanan.</p>
+</div></section>
+
+<section class="report" id="laporan"><div class="container">
+  <div class="report__head"><h2>Laporan yang kamu terima</h2>
+    <p>Aplikasi dan temuan di bawah ini contoh, bukan milik klien.</p></div>
+  <figure class="sheet"><figcaption>laporan-contoh.md</figcaption>
+    <article class="doc">
+{{doc}}
+    </article></figure>
+</div></section>
+
+<section class="offer" id="paket"><div class="container">
+  <div class="report__head"><h2>Tiga cara dibantu</h2>
+    <p>Harga menyesuaikan ukuran aplikasimu, dan bisa dinego lewat WhatsApp.</p></div>
+  <article class="main-offer">
+    <div><h3>Pre-launch check</h3><p>Untuk aplikasi yang sebentar lagi release.</p>
+      <a class="btn btn--dark" href="{{wa:pre-launch check}}">Tanya harga pre-launch check</a></div>
+    <ul><li>Empat lapisan dicek</li><li>Kode dibaca</li><li>Celah diuji di staging</li><li>Laporan lengkap dengan cara memperbaikinya</li><li>Cek ulang satu kali setelah diperbaiki</li></ul>
+  </article>
+  <div class="more-offers">
+    <article><h3>Review kode dan keamanan dasar</h3><p>Untuk aplikasi yang sudah jalan. Login, hak akses, pembayaran, dan kunci rahasia dibaca, lalu temuannya ditulis dalam laporan.</p>
+      <a class="btn btn--line" href="{{wa:review kode dan keamanan}}">Tanya harga review</a></article>
+    <article><h3>Setup dan rawat server</h3><p>Dari server kosong sampai aplikasimu online dengan HTTPS. Lanjut dengan cadangan data, pembaruan, dan pemantauan rutin.</p>
+      <a class="btn btn--line" href="{{wa:setup dan rawat server}}">Tanya harga server</a></article>
+  </div>
+</div></section>
+
+<section class="made" id="produk"><div class="container">
+  <h2>Yang sudah release dari Shazia Dev</h2>
+  <div class="products">
+    <article><img src="p-shazydoc.webp" width="780" height="1688" loading="lazy" alt="Catatan rencana rilis di Shazydoc dengan checklist dan diagram"><h3>Shazydoc</h3><p>Catatan Markdown yang bisa dibaca dan ditulis AI.</p><a href="https://shazydoc.cloud">Buka Shazydoc</a></article>
+    <article><img src="p-latihskd.webp" width="780" height="1688" loading="lazy" alt="Beranda LatihSKD dengan jalur paket simulasi CAT"><h3>LatihSKD</h3><p>Latihan SKD CPNS di HP, tanpa daftar.</p><a href="https://latihskd.shaziadev.id">Buka LatihSKD</a></article>
+    <article><img src="p-toolbox.webp" width="780" height="1688" loading="lazy" alt="Katalog Toolbox berisi ekstensi Chrome dan tool web"><h3>Toolbox</h3><p>Tool kecil untuk kerja harian UMKM dan kreator.</p><a href="https://toolbox.shaziadev.id">Buka Toolbox</a></article>
+  </div>
+</div></section>
+
+<section class="ask"><div class="container">
+  <h2>Aplikasimu mau release kapan?</h2>
+  <a class="btn" href="{{wa}}">Minta pre-launch check</a>
+</div></section>
+</main></body></html>

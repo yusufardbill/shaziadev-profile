@@ -1,0 +1,25 @@
+---
+// Diagram dalam keadaan jadi. src/scripts/flow-player.ts menjalankannya lewat atribut data-*.
+import { layoutFlow, NODE, type Flow } from '../../lib/flow.ts';
+
+interface Props { flow: Flow; shape: 'wide' | 'tall' }
+const { flow, shape } = Astro.props;
+const { viewBox, nodes, edges, route } = layoutFlow(flow, shape);
+const { w, h } = NODE;
+const tip = `panah-${shape}`;
+---
+<svg class={`flow ${shape}`} viewBox={viewBox} data-route={JSON.stringify(route)} role="img" aria-label={flow.alt}>
+  <defs>
+    <marker id={tip} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="tip" d="M0 0L10 5L0 10z" /></marker>
+  </defs>
+  {edges.map((e) => <path class="edge" data-e={`${e.from}-${e.to}`} d={e.d} marker-end={`url(#${tip})`} />)}
+  {nodes.map((n) => (
+    <g data-k={n.key} class:list={['node', n.finding && 'bad', n.level === 'mid' && 'mid']}>
+      <rect class="base" x={n.x} y={n.y} width={w} height={h} rx="4" />
+      {n.finding && <rect class="fill" x={n.x - 1} y={n.y - 1} width={w + 2} height={h + 2} rx="4" />}
+      <text class="name" x={n.x + w / 2} y={n.y + (n.finding ? 32 : 46)}>{n.label}</text>
+      {n.finding && <text class="flag" x={n.x + w / 2} y={n.y + 57}>{`${n.finding}, ${flow.flag}`}</text>}
+    </g>
+  ))}
+  <g class="token" opacity="0"><rect x="-46" y="-25" width="92" height="30" rx="15" /><text y="-5">{flow.token}</text></g>
+</svg>

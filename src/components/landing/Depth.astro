@@ -1,0 +1,14 @@
+---
+import { landing } from '../../data/landing.ts';
+import type { Lang } from '../../data/site.ts';
+
+interface Props { lang: Lang }
+const { depth } = landing[Astro.props.lang];
+---
+<section class="how">
+  <div class="container">
+    <h2>{depth.title}</h2>
+    <ol class="depth">{depth.steps.map((s) => <li><h3>{s.name}</h3><p>{s.body}</p></li>)}</ol>
+    <p class="limit">{depth.limit}</p>
+  </div>
+</section>

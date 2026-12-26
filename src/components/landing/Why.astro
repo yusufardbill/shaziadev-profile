@@ -1,0 +1,16 @@
+---
+import { landing } from '../../data/landing.ts';
+import type { Lang } from '../../data/site.ts';
+
+interface Props { lang: Lang }
+const { why } = landing[Astro.props.lang];
+---
+<section class="why" id="check">
+  <div class="container">
+    <h2>{why.title}</h2>
+    <table class="cases">
+      <thead><tr><th scope="col">{why.you}</th><th scope="col">{why.them}</th></tr></thead>
+      <tbody>{why.rows.map(([you, them]) => <tr><td>{you}</td><td>{them}</td></tr>)}</tbody>
+    </table>
+  </div>
+</section>

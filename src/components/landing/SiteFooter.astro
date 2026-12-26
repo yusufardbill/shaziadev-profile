@@ -1,0 +1,19 @@
+---
+import LangSwitch from './LangSwitch.astro';
+import { products, productUrl, WA_DISPLAY, WA_PLAIN, type Lang } from '../../data/site.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<footer class="foot">
+  <div class="container">
+    <div>
+      <strong>Shazia Dev</strong>
+      <ul>
+        {products.map((p) => <li><a href={lang === 'id' ? productUrl(p) : p.primary.href}>{p.name}</a></li>)}
+        <li><a href={WA_PLAIN} target="_blank" rel="noopener">WhatsApp {WA_DISPLAY}</a></li>
+      </ul>
+      <LangSwitch lang={lang} />
+    </div>
+  </div>
+</footer>
