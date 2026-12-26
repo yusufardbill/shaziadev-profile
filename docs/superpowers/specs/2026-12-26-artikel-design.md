@@ -1,6 +1,7 @@
 # Rancangan artikel shaziadev.id dari Shazydoc
 
-Tanggal: 26 Desember 2026. Status: menunggu persetujuan pemilik.
+Tanggal: 26 Desember 2026. Status: disetujui pemilik, 26 Desember 2026, setelah melihat mockup.
+Acuan tampilan: `design/artikel/`.
 Pasangannya di sisi Shazydoc sudah jadi dan tayang: `shazydoc/docs/superpowers/specs/2026-12-26-publish-to-site-design.md`.
 
 Tanda **(usul)** berarti keputusan perancang yang belum dibahas langsung dengan pemilik.
@@ -28,7 +29,7 @@ Pemilik menulis di Shazydoc, memilih **Publish to site…**, dan artikelnya munc
 
 | Cara | Untung | Rugi |
 |---|---|---|
-| **Pemuat konten Astro yang membaca API saat build (dipilih)** | Halaman jadi HTML biasa, tidak ada berkas perantara, gambar diperkecil dan diberi nama hash seperti gambar lain | Kodenya khusus Astro |
+| **Astro membaca API sendiri saat build (dipilih)** | Halaman jadi HTML biasa, tidak ada berkas perantara, gambar diperkecil dan diberi nama hash seperti gambar lain | Kodenya khusus Astro |
 | Script `prebuild` dari panduan Shazydoc | Sudah jadi dan teruji | Menulis berkas ke `src/` dan `public/` yang harus diabaikan git dan dibersihkan, gambar tidak diperkecil |
 | Dibaca browser pengunjung | Artikel langsung muncul | Token terbaca siapa saja, dan API-nya memang menolak cara ini |
 
@@ -52,7 +53,7 @@ Pemilik menulis di Shazydoc, memilih **Publish to site…**, dan artikelnya munc
 
 ### Daftar, `/artikel/`
 
-Judul "Artikel". Terbaru di atas. Tiap baris berisi judul, ringkasan kalau ada, tanggal ("26 Desember 2026"), dan gambar sampul kalau ada. Semua artikel ada di satu halaman; batasnya 500 dari Shazydoc.
+Judul "Artikel". Terbaru di atas. Bentuknya baris ke bawah, bukan kotak sejajar. Tiap baris berisi judul, ringkasan kalau ada, tanggal ("26 Desember 2026"), dan gambar sampul kalau ada. Semua artikel ada di satu halaman; batasnya 500 dari Shazydoc.
 
 ### Artikel, `/artikel/<alamat>/`
 
@@ -104,7 +105,7 @@ Tulisan situs (menu, label, ajakan) mengikuti aturan beranda: "kamu", tanpa "say
 
 ## 8. Batasan teknis
 
-- Satu paket baru: `mermaid`. Sitemap dan RSS ditulis sendiri karena isinya pendek.
+- Satu paket baru: `mermaid`. Dua paket yang sudah ikut terpasang lewat Astro (perender Markdown dan `sharp`) ditulis juga di `package.json`. Sitemap dan RSS ditulis sendiri karena isinya pendek.
 - Beranda tidak bertambah JavaScript. Batas 150 KB tetap berlaku.
 - Tidak ada cookie. Medama terpasang juga di halaman artikel.
 - Halaman produk dan beranda Inggris tidak berubah selain footer produk.
