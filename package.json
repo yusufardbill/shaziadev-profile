@@ -15,7 +15,8 @@
   "dependencies": {
     "@fontsource-variable/rethink-sans": "6.0.0",
     "@fontsource/spline-sans-mono": "6.0.0",
-    "astro": "7.5.0"
+    "astro": "7.5.0",
+    "three": "0.188.0"
   },
   "devDependencies": {
     "puppeteer-core": "^23.11.1"

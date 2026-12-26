@@ -29,9 +29,22 @@ const jsonLd = {
     <link rel="alternate" hreflang="id" href={url(landing.id.path)} />
     <link rel="alternate" hreflang="en" href={url(landing.en.path)} />
     <link rel="alternate" hreflang="x-default" href={url(landing.id.path)} />
+    <!-- Papan 3D hanya untuk perangkat yang sanggup. Batas 4 detiknya di sini, supaya gambar diam tetap
+         muncul walau berkas script lain gagal diunduh. Lanjutannya di src/scripts/landing.ts. -->
+    <script is:inline>
+      var d = document.documentElement, c = navigator.connection || {};
+      d.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !c.saveData && !/^(slow-2g|2g|3g)$/.test(c.effectiveType || '')) {
+        d.classList.add('boards-wait');
+        setTimeout(function () { d.classList.remove('boards-wait'); }, 4000);
+      }
+    </script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <slot />
+    <script>
+      import '../scripts/landing';
+    </script>
   </body>
 </html>
