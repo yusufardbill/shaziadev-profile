@@ -16,14 +16,15 @@ async function startBoards(el: HTMLCanvasElement) {
     boards?.stop();
     boards = undefined;
   };
+  // Dipasang sebelum memuat, karena keduanya juga bisa terjadi selagi papan disiapkan.
+  el.addEventListener('webglcontextlost', backToStill, { once: true });
+  // Susunan papan berbeda untuk layar lebar dan tegak.
+  matchMedia('(max-width: 60rem)').addEventListener('change', backToStill, { once: true });
   try {
     const { createBoards } = await import('./boards');
     boards = await createBoards(el, JSON.parse(el.dataset.textures!), JSON.parse(el.dataset.labels!));
     if (!root.classList.contains('boards-wait')) return backToStill();
     root.classList.replace('boards-wait', 'boards-live-on');
-    el.addEventListener('webglcontextlost', backToStill, { once: true });
-    // Susunan papan berbeda untuk layar lebar dan tegak.
-    matchMedia('(max-width: 60rem)').addEventListener('change', backToStill, { once: true });
     boards.play();
   } catch {
     backToStill();

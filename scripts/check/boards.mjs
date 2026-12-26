@@ -84,6 +84,20 @@ check('boards', async () => {
   bad.push(...(await onlyStill(normal, 'putar layar')));
   if (!(await normal.$eval(STILL, (i) => i.currentSrc.includes('still-tall')))) bad.push('putar layar: bukan gambar tegak');
 
+  // Layar diputar, atau 3D dicabut, selagi papan masih disiapkan (gambarnya sedang diunduh).
+  const isTexture = (r) => /\/_astro\/(ui|code|db|bad)\./.test(r.url());
+  const whileLoading = async (act) => {
+    let acted;
+    const page = await openPage('/', { before: (p) => hold((r) => isTexture(r) && ((acted ??= act(p)), true), 1200)(p) });
+    await sleep(3000);
+    if (!acted) bad.push('gambar papan tidak pernah diminta');
+    return page;
+  };
+  const turned = await whileLoading((p) => p.setViewport({ width: 390, height: 844 }));
+  bad.push(...(await onlyStill(turned, 'putar layar saat memuat')));
+  const revoked = await whileLoading((p) => p.evaluate((s) => document.querySelector(s).getContext('webgl2').getExtension('WEBGL_lose_context').loseContext(), LIVE));
+  bad.push(...(await onlyStill(revoked, '3D dicabut saat memuat')));
+
   const network = (value) => (page) => page.evaluateOnNewDocument((v) => Object.defineProperty(navigator, 'connection', { get: () => v }), value);
   for (const [label, options] of [
     ['gerak dikurangi', { reduced: true }],
