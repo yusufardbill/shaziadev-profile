@@ -1,0 +1,12 @@
+.git
+.github
+.astro
+.hallmark
+.claude
+.env
+.env.*
+.DS_Store
+node_modules
+dist
+design
+README.md

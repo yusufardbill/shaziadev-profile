@@ -18,7 +18,7 @@ Semua isi ada di `src/data/site.ts`. Tambah satu objek di `products`, maka:
 - halaman `/produk/<slug>` dibuat otomatis (hero, sebelum/sesudah, cara kerja, harga, FAQ, produk lain);
 - chip filter kategori dan status muncul sendiri kalau ada lebih dari satu jenis.
 
-Produk yang belum rilis (`status: 'segera'`) tidak menampilkan bagian harga. Harga CekServis harus sama dengan `QUOTA_PACKAGES` di `app/config.py` repo CekServis.
+Produk yang belum rilis (`status: 'segera'`) tidak menampilkan bagian harga.
 
 Gambar: screenshot di `public/screenshots/<produk>/`, ikon produk di `public/products/`.
 
@@ -29,30 +29,40 @@ Gambar: screenshot di `public/screenshots/<produk>/`, ikon produk di `public/pro
 - **Saat scroll:** konten muncul berurutan. Di "Cara kerja", layar HP ikut berganti sesuai langkah.
 - Semua animasi mati otomatis kalau pengguna mematikan animasi di HP/OS, dan konten tetap tampil walau JavaScript gagal.
 
-## Deploy: GitHub Pages + domain shaziadev.id
+## Deploy: Dokploy (VPS)
 
-Workflow `.github/workflows/deploy.yml` membangun dan mempublikasikan situs setiap ada push ke `main`.
+Mengikuti pola grup `ucups-playground` di VPS bersama: satu project Dokploy per produk. Jangan ubah project lain di VPS itu. `Dockerfile` membangun Astro, lalu nginx menyajikan `dist/` di port 80.
 
-1. Push repo ini ke GitHub. Untuk akun gratis, repo harus **public**.
-2. **Settings > Pages > Build and deployment > Source: GitHub Actions.**
-3. **Settings > Pages > Custom domain:** isi `shaziadev.id`, simpan, lalu centang **Enforce HTTPS** setelah sertifikat jadi (biasanya beberapa menit sampai 1 jam). File `public/CNAME` sudah berisi domainnya.
-4. Di DNS `shaziadev.id`:
-   - `A` record untuk `@` ke `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - (opsional) `AAAA` untuk `@` ke `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-   - `CNAME` untuk `www` ke `<username-github>.github.io`
-   - **Jangan ubah** record `cekservis` (tetap ke VPS).
-   - Kalau DNS di Cloudflare, set record di atas ke **DNS only** (awan abu-abu) dulu sampai HTTPS GitHub aktif.
-5. (Disarankan) Verifikasi domain di **Settings akun > Pages** supaya domain tidak bisa dipakai repo orang lain.
+| Bagian | Nilai |
+|---|---|
+| Project | `shaziadev`, tag `ucups-playground`, environment `production` |
+| Application | `shaziadev-web`, GitHub App `Dokploy-ucup`, repo `yusufardbill/shaziadev-profile`, branch `main` |
+| Build type | Dockerfile (`Dockerfile`, context `.`) |
+| Domain | `shaziadev.id` dan `www.shaziadev.id`, port `80`, HTTPS Let's Encrypt |
+| Auto deploy | Aktif: setiap push ke `main` |
+
+Tidak perlu database, volume, atau env. Cek kesehatan: `GET /healthz`.
+
+### Pindah dari GitHub Pages
+
+1. Beri GitHub App `Dokploy-ucup` akses ke repo, buat project dan application seperti tabel di atas, lalu **Deploy**.
+2. Tambahkan kedua domain dulu **tanpa HTTPS**, lalu uji sebelum DNS dipindah:
+   `curl -I -H 'Host: shaziadev.id' http://<IP VPS>/` harus `200` dengan `server: nginx`.
+3. Di DNS (Rumahweb): hapus 4 record `A` GitHub untuk `@`, ganti dengan satu `A` ke IP VPS (sama dengan `toolbox`). Hapus `CNAME` `www`, ganti dengan `A` ke IP yang sama. **Jangan ubah** record subdomain lain.
+4. Setelah `dig +short shaziadev.id` hanya menampilkan IP VPS, aktifkan **HTTPS + Let's Encrypt** di kedua domain. HTTPS akan bermasalah sebentar sampai sertifikat terbit.
+5. Setelah situs stabil, matikan GitHub Pages, lalu hapus `.github/workflows/deploy.yml` dan `public/CNAME`.
+
+Rollback deploy: redeploy commit sebelumnya dari tab *Deployments*, atau `git revert` lalu push.
 
 ### Analytics (opsional)
 
-Isi di **Settings > Secrets and variables > Actions > Variables**:
+Isi sebagai **Build Args** di Dokploy (nilainya dipakai saat build, bukan saat jalan):
 - `PUBLIC_UMAMI_SRC`, mis. `https://umami.shaziadev.id/script.js`
 - `PUBLIC_UMAMI_WEBSITE_ID`
 
 Kosong = tidak ada script tracking. Event klik: `lihat-produk`, `pesan-custom`, `cta-<slug>`, `wa-custom`, `wa-tanya`, `usulkan-ide`, dengan properti `from` untuk asal kliknya.
 
-Catatan: situs ini tidak memasang cookie. Jangan tambahkan cookie di domain `.shaziadev.id`, karena CekServis bergantung pada cookie host-only.
+Catatan: situs ini tidak memasang cookie. Jangan tambahkan cookie di domain `.shaziadev.id`, karena akan ikut terkirim ke semua subdomain produk.
 
 ## Aset
 
