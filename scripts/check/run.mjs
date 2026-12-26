@@ -1,9 +1,11 @@
 // npm run check                      bangun situs, lalu jalankan semua cek
 // npm run check -- anchors flow      hanya cek tertentu
 // npm run check -- --base <URL>      periksa situs yang sudah tayang, tanpa build
-import { spawn, spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { createServer } from 'node:net';
+import { buildSite } from './build.mjs';
+import { startFake, TOKEN } from './fake-shazydoc.mjs';
 import { checks, closeBrowsers, closePages, sleep, state } from './helpers.mjs';
 
 const args = process.argv.slice(2);
@@ -14,16 +16,18 @@ if (at >= 0) {
 }
 
 for (const f of readdirSync(new URL('.', import.meta.url))) {
-  if (f.endsWith('.mjs') && !['run.mjs', 'helpers.mjs'].includes(f)) await import(`./${f}`);
+  if (f.endsWith('.mjs') && !['run.mjs', 'helpers.mjs', 'build.mjs', 'fake-shazydoc.mjs'].includes(f)) await import(`./${f}`);
 }
 const unknown = args.filter((a) => !checks.has(a));
 if (unknown.length) throw new Error(`Cek tidak dikenal: ${unknown}. Yang ada: ${[...checks.keys()]}`);
 
 let server;
 if (!state.live) {
-  const build = spawnSync('npx', ['astro', 'build'], { encoding: 'utf8' });
-  if (build.status !== 0) {
-    console.error(build.stdout, build.stderr);
+  const fake = await startFake();
+  const { status, output } = await buildSite({ env: { SHAZYDOC_API: fake.api, SHAZYDOC_TOKEN: TOKEN } });
+  fake.close();
+  if (status !== 0) {
+    console.error(output);
     process.exit(1);
   }
   const port = await new Promise((r) => {
